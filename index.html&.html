@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Institut Les Copines · Bonne (74)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose-pale:   #F5EDE4;
+      --rose-vif:    #C4687A;
+      --rose-deep:   #9E3F52;
+      --creme:       #FAF7F2;
+      --or:          #C9A84C;
+      --anthracite:  #2D2D2D;
+      --gris-moyen:  #7A6A5A;
+      --gris-clair:  #EDE6DC;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--anthracite);
+      background: var(--creme);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(196,104,122,0.15);
+      padding: 0 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--rose-vif);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--anthracite);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose-vif); }
+    .nav-cta {
+      background: var(--rose-vif);
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.82rem !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--rose-deep) !important; color: white !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: var(--rose-pale);
+      position: relative;
+      overflow: hidden;
+      padding: 80px 5vw 0;
+    }
+    /* Décoration SVG florale en fond */
+    .hero-bg {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 560px;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.12;
+      margin-bottom: 1.4rem;
+      color: var(--anthracite);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose-vif);
+    }
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--gris-moyen);
+      margin-bottom: 2.2rem;
+      max-width: 420px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--rose-vif);
+      color: white;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--rose-deep); transform: translateY(-1px); }
+    .btn-secondary {
+      border: 1.5px solid var(--rose-vif);
+      color: var(--rose-vif);
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: var(--rose-vif); color: white; }
+    .hero-image-col {
+      position: absolute; right: 0; bottom: 0; top: 64px;
+      width: 46vw;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .hero-mockup {
+      width: 90%; max-width: 520px;
+      height: 78vh;
+      background: linear-gradient(160deg, #e8b4bc 0%, #d4879a 60%, #9e3f52 100%);
+      border-radius: 24px 24px 0 0;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-mockup-text {
+      font-family: 'Playfair Display', serif;
+      color: rgba(255,255,255,0.35);
+      font-size: 5rem;
+      font-style: italic;
+      user-select: none;
+      letter-spacing: -2px;
+    }
+    .nail-dots {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25) 8px, transparent 8px),
+        radial-gradient(circle at 70% 20%, rgba(255,255,255,0.18) 12px, transparent 12px),
+        radial-gradient(circle at 55% 65%, rgba(255,255,255,0.2) 6px, transparent 6px),
+        radial-gradient(circle at 85% 80%, rgba(255,255,255,0.15) 10px, transparent 10px),
+        radial-gradient(circle at 30% 75%, rgba(255,255,255,0.22) 9px, transparent 9px);
+    }
+
+    /* ── BANDEAU STATS ── */
+    .stats-bar {
+      background: var(--anthracite);
+      color: white;
+      display: flex; justify-content: center;
+      gap: 0;
+    }
+    .stat-item {
+      flex: 1; max-width: 220px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--or);
+      display: block;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      margin-top: 0.4rem;
+      display: block;
+    }
+
+    /* ── SECTIONS génériques ── */
+    section { padding: 6rem 5vw; }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--gris-moyen);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── PRESTATIONS ── */
+    #prestations { background: var(--creme); }
+    .prestations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .presta-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(196,104,122,0.12);
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: default;
+    }
+    .presta-card:hover { box-shadow: 0 8px 32px rgba(196,104,122,0.15); transform: translateY(-3px); }
+    .presta-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .presta-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+    .presta-card p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--gris-moyen);
+    }
+    .presta-price {
+      margin-top: 1.2rem;
+      font-weight: 600;
+      color: var(--rose-vif);
+      font-size: 0.9rem;
+    }
+
+    /* ── GALERIE ── */
+    #galerie { background: var(--rose-pale); }
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .galerie-item {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: var(--rose-pale);
+      position: relative;
+    }
+    .galerie-item.large { grid-column: span 2; height: 260px; }
+    .galerie-swatch {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    /* Couleurs simulant des réalisations d'ongles */
+    .g1 { background: linear-gradient(135deg, #f0a0b0, #c4687a); }
+    .g2 { background: linear-gradient(135deg, #d4b5f0, #9b6bc4); }
+    .g3 { background: linear-gradient(135deg, #a0d4f0, #5aa0c4); }
+    .g4 { background: linear-gradient(135deg, #f0d4a0, #c4a040); }
+    .g5 { background: linear-gradient(135deg, #a0f0d4, #40c4a0); }
+    .g6 { background: linear-gradient(135deg, #2d2d2d, #5a5a5a); }
+    .galerie-label {
+      position: absolute; bottom: 0.8rem; left: 0.8rem;
+      background: rgba(0,0,0,0.45);
+      color: white;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── ÉQUIPE ── */
+    #equipe { background: var(--creme); }
+    .equipe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 800px;
+    }
+    .equipe-card {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+    .equipe-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      color: white;
+    }
+    .marine-av { background: linear-gradient(135deg, var(--rose-vif), var(--rose-deep)); }
+    .chloe-av  { background: linear-gradient(135deg, #c4a040, #9e7a20); }
+    .equipe-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+    .equipe-badge {
+      font-size: 0.72rem;
+      background: var(--rose-pale);
+      color: var(--rose-deep);
+      border-radius: 100px;
+      padding: 0.2rem 0.7rem;
+      display: inline-block;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .equipe-info p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--gris-moyen);
+    }
+    .equipe-contact {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--rose-vif);
+      font-weight: 500;
+    }
+
+    /* ── HORAIRES + CONTACT ── */
+    #contact {
+      background: var(--anthracite);
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    #contact .section-title { color: white; }
+    #contact .section-eyebrow { color: var(--or); }
+    .horaires-list { list-style: none; }
+    .horaires-list li {
+      display: flex; justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+    }
+    .horaires-list li:last-child { border-bottom: none; }
+    .horaires-list .day { opacity: 0.6; }
+    .horaires-list .closed { color: var(--rose-vif); font-style: italic; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 1.5rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: center; }
+    .contact-icon {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text { font-size: 0.9rem; line-height: 1.5; }
+    .contact-item-label { opacity: 0.5; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .contact-item-value { color: white; font-weight: 500; }
+    .contact-item-value a { color: inherit; text-decoration: none; }
+    .social-row { display: flex; gap: 0.8rem; margin-top: 2rem; }
+    .social-btn {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .social-btn:hover { background: var(--rose-vif); }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--rose-vif) 0%, var(--rose-deep) 100%);
+      color: white;
+      text-align: center;
+      padding: 5rem 5vw;
+    }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 1rem;
+    }
+    .cta-section p {
+      opacity: 0.85;
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .btn-white {
+      background: white;
+      color: var(--rose-deep);
+      text-decoration: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a1a1a;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 1.5rem 5vw;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+
+    /* ── MENU LISTE ── */
+    .menu-list { max-width: 720px; }
+    .menu-category { margin-bottom: 0.5rem; }
+    .menu-cat-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .menu-cat-icon { font-size: 1.6rem; }
+    .menu-cat-title { font-family: "Playfair Display", serif; font-size: 1.4rem; font-weight: 700; color: var(--anthracite); }
+    .menu-items { display: flex; flex-direction: column; gap: 0; }
+    .menu-item {
+      display: flex; align-items: baseline; gap: 0.5rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(196,104,122,0.1);
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-name { font-size: 0.95rem; color: var(--anthracite); white-space: nowrap; }
+    .menu-dots { flex: 1; border-bottom: 1px dotted rgba(196,104,122,0.3); margin: 0 0.5rem; position: relative; top: -4px; }
+    .menu-price { font-size: 0.95rem; font-weight: 600; color: var(--rose-vif); white-space: nowrap; }
+    .menu-item-forfait .menu-name { color: var(--rose-deep); font-weight: 600; }
+    .menu-price-promo { color: var(--rose-deep); }
+    .menu-divider { border: none; border-top: 1px solid rgba(196,104,122,0.15); margin: 2.5rem 0; max-width: 720px; }
+
+    /* POPUP */
+    .popup-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .popup-box {
+      background: #FAFAF8;
+      border-radius: 24px;
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: slideUp 0.4s ease;
+      position: relative;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .popup-header {
+      background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+      padding: 2rem 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .popup-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 0.5rem;
+    }
+    .popup-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+    .popup-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--or);
+    }
+    .popup-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.2);
+      color: var(--or);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 100px;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      margin-top: 1rem;
+    }
+    .popup-body { padding: 1.8rem 2rem; }
+    .popup-desc {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--gris-moyen);
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .popup-price-box {
+      background: var(--rose-pale);
+      border-radius: 16px;
+      padding: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .popup-price-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--rose-vif);
+      line-height: 1;
+    }
+    .popup-price-old {
+      font-size: 1rem;
+      color: var(--gris-moyen);
+      text-decoration: line-through;
+      margin-left: 0.5rem;
+    }
+    .popup-price-label {
+      font-size: 0.75rem;
+      color: var(--gris-moyen);
+      margin-top: 0.3rem;
+    }
+    .popup-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .popup-feature {
+      background: white;
+      border: 1px solid rgba(196,104,122,0.12);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.78rem;
+      color: var(--anthracite);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .popup-btn {
+      display: block;
+      background: var(--rose-vif);
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      padding: 0.9rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+      transition: background 0.2s;
+    }
+    .popup-btn:hover { background: var(--rose-deep); }
+    .popup-close-btn {
+      display: block;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gris-moyen);
+      cursor: pointer;
+      padding: 0.3rem;
+      text-decoration: underline;
+    }
+    .popup-close {
+      position: absolute;
+      top: 0.8rem; right: 1rem;
+      background: none; border: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .popup-close:hover { color: white; }
+    .popup-limited {
+      font-size: 0.72rem;
+      color: var(--rose-vif);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+
+    /* POPUP BLACK NOVEMBER */
+    .bn-box { background: linear-gradient(160deg, #fbe3d8 0%, #f5cfc3 50%, #efbfb2 100%); max-width: 460px; max-height: 92vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.6); }
+    .bn-close { color: #5a2d2d; z-index: 2; }
+    .bn-close:hover { color: #2d1414; }
+    .bn-inner { padding: 2rem 1.8rem 1.5rem; text-align: center; color: #3b1c1c; }
+    .bn-script { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2rem; line-height: 1; }
+    .bn-brand { letter-spacing: 0.4em; font-size: 0.9rem; margin-top: 0.4rem; font-weight: 500; }
+    .bn-tagline { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7; margin-top: 0.5rem; }
+    .bn-black { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 4.2rem; line-height: 1; margin-top: 1.4rem; color: #1c0d0d; letter-spacing: 0.02em; }
+    .bn-november { font-family: 'Playfair Display', serif; font-style: italic; font-size: 3.4rem; line-height: 0.9; margin-top: -0.2rem; background: linear-gradient(135deg, #b97a6a, #e6a897 50%, #a8665a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .bn-offer-script { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; margin-top: 1.4rem; }
+    .bn-offer { font-size: 0.88rem; margin-top: 0.3rem; opacity: 0.85; }
+    .bn-values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 1.4rem 0; font-size: 0.68rem; line-height: 1.35; }
+    .bn-values span { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin: 0 auto 0.4rem; border: 1px solid rgba(59,28,28,0.5); border-radius: 50%; font-size: 1.1rem; }
+    .bn-btn { display: block; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.8); color: #3b1c1c; text-decoration: none; padding: 0.9rem 1rem; border-radius: 100px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; margin-bottom: 0.8rem; transition: background 0.2s, transform 0.15s; }
+    .bn-btn:hover { background: rgba(255,255,255,0.85); transform: translateY(-1px); }
+    .bn-box .popup-close-btn { color: #5a2d2d; }
+    @media (max-width: 480px) { .bn-black { font-size: 3.4rem; } .bn-november { font-size: 2.8rem; } .bn-values { font-size: 0.62rem; } }
+
+
+    /* POPUP NOEL */
+    .xm-box { position: relative; background: linear-gradient(160deg, #7a1f33 0%, #9E3F52 55%, #b5566a 100%); border: 1px solid rgba(201,168,76,0.7); }
+    .xm-box .bn-inner, .xm-box .bn-offer, .xm-box .bn-values { color: #fff6ee; }
+    .xm-box .bn-close, .xm-box .popup-close-btn { color: #fff6ee; }
+    .xm-box .bn-values span { border-color: rgba(201,168,76,0.8); background: rgba(255,255,255,0.08); }
+    .xm-box .bn-btn { background: #C9A84C; border-color: #e3c877; color: #3b1c1c; }
+    .xm-box .bn-btn:hover { background: #e3c877; }
+    .xm-star { font-size: 2.2rem; margin-top: 1.2rem; }
+    .xm-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 3rem; line-height: 1.05; margin-top: 0.2rem; color: #f3d98b; }
+    .xm-sub { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-top: 0.5rem; }
+    .xm-box .bn-offer { margin-top: 0.9rem; line-height: 1.5; }
+    .xm-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .xm-snow i { position: absolute; top: -20px; font-style: normal; color: rgba(255,255,255,0.7); animation: xmfall 7s linear infinite; }
+    .xm-snow i:nth-child(1){left:8%;animation-delay:0s} .xm-snow i:nth-child(2){left:24%;animation-delay:2s;color:#f3d98b}
+    .xm-snow i:nth-child(3){left:42%;animation-delay:4s} .xm-snow i:nth-child(4){left:60%;animation-delay:1s;color:#f3d98b}
+    .xm-snow i:nth-child(5){left:78%;animation-delay:3s} .xm-snow i:nth-child(6){left:92%;animation-delay:5s;color:#f3d98b}
+    @keyframes xmfall { to { transform: translateY(560px) rotate(180deg); opacity: 0.2; } }
+    @media (max-width: 480px) { .xm-title { font-size: 2.4rem; } }
+
+
+    /* RESERVATION EN LIGNE (style assistant) */
+    .pl { max-width: 560px; margin: 0 auto; background: white; border-radius: 18px; border: 1px solid #eadfd3; box-shadow: 0 6px 30px rgba(0,0,0,0.06); overflow: hidden; }
+    .pl-head { display: flex; align-items: center; gap: 0.6rem; padding: 1rem 1.2rem; border-bottom: 1px solid #f0e8de; position: sticky; top: 0; background: white; z-index: 2; }
+    .pl-back { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--rose-pale); font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--anthracite); visibility: hidden; }
+    .pl-title { flex: 1; font-weight: 700; font-size: 1.05rem; }
+    .pl-dots { display: flex; gap: 5px; } .pl-dots i { width: 7px; height: 7px; border-radius: 50%; background: #e3d8cb; } .pl-dots i.on { background: var(--rose-vif); }
+    .pl-step { padding: 0.4rem 0 1rem; }
+    .pl-cat { padding: 1rem 1.2rem 0.3rem; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; }
+    .pl-row { display: flex; align-items: center; gap: 0.9rem; width: 100%; padding: 0.95rem 1.2rem; border: none; border-bottom: 1px solid #f3ece3; background: white; text-align: left; font: inherit; cursor: pointer; color: var(--anthracite); }
+    .pl-row:hover { background: #fcf7f2; }
+    .pl-row span:not(.pl-av) { flex: 1; } .pl-row small { display: block; color: var(--gris-moyen); font-size: 0.78rem; margin-top: 2px; }
+    .pl-row b { font-weight: 600; } .pl-price { font-weight: 700; white-space: nowrap; } .pl-row em { font-style: normal; color: #b9a99a; font-size: 1.4rem; }
+    .pl-av { width: 46px; height: 46px; border-radius: 50%; background: var(--rose-vif); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex: none; }
+.pl-nx { color: #2f8a4b !important; font-weight: 600; }
+    .pl-next { margin: 1rem 1.2rem 0; padding: .8rem 1rem; border-radius: 14px; background: #e8f5ec; border: 1px solid #bfe0c8; display: flex; align-items: center; gap: .8rem; justify-content: space-between; font-size: .9rem; }
+    .pl-next button { border: none; background: #2f8a4b; color: white; border-radius: 100px; padding: .55rem 1rem; font: 600 .85rem 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
+    .pl-days { display: flex; gap: 0.5rem; overflow-x: auto; padding: 1rem 1.2rem; scrollbar-width: thin; }
+    .pl-day { flex: none; width: 58px; padding: 0.6rem 0; border: 1.5px solid #eadfd3; border-radius: 14px; background: white; text-align: center; cursor: pointer; font: inherit; color: var(--anthracite); }
+    .pl-day small { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--gris-moyen); } .pl-day b { display: block; font-size: 1.25rem; } .pl-day em { display: block; font-style: normal; font-size: 0.65rem; color: var(--gris-moyen); }
+    .pl-day.on { background: var(--rose-vif); border-color: var(--rose-vif); color: white; } .pl-day.on small, .pl-day.on em { color: white; }
+    .pl-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; padding: 0 1.2rem 1rem; }
+    .pl-slot { padding: 0.8rem 0; border: 1.5px solid var(--rose-vif); border-radius: 12px; background: white; color: var(--rose-deep); font: 600 1rem 'Inter', sans-serif; cursor: pointer; }
+    .pl-slot:hover { background: var(--rose-vif); color: white; }
+    .pl-empty { grid-column: 1/-1; text-align: center; color: var(--gris-moyen); padding: 1rem 0; }
+    #rdvForm { display: flex; flex-direction: column; gap: 0.7rem; padding: 1rem 1.2rem; }
+    #rdvForm input[type=text], #rdvForm input[type=tel], #rdvForm input[type=email], #rdvForm textarea { width: 100%; padding: 0.85rem 1rem; border: 1px solid #e0d4c6; border-radius: 12px; font: inherit; background: #fffdfa; }
+    #rdvForm input:focus, #rdvForm textarea:focus { outline: 2px solid var(--rose-vif); border-color: transparent; }
+    .pl-recap { background: var(--rose-pale); border-radius: 12px; padding: 0.9rem 1rem; font-size: 0.9rem; line-height: 1.6; }
+    .pl-cta { background: var(--rose-vif); color: white; border: none; padding: 1rem; border-radius: 100px; font: 600 1rem 'Inter', sans-serif; cursor: pointer; }
+    .pl-cta:hover { background: var(--rose-deep); } .pl-cta:disabled { opacity: 0.6; }
+    .pl-note { font-size: 0.78rem; color: var(--gris-moyen); text-align: center; }
+    .pl-done { padding: 2.5rem 1.5rem; text-align: center; line-height: 1.7; } .pl-done .big { font-size: 2.6rem; }
+
+
+    /* AGENDA PRIVE */
+    #adm { position: fixed; inset: 0; background: var(--creme); z-index: 10000; overflow-y: auto; padding: 1.2rem; display: none; }
+    #adm .adm-in { max-width: 640px; margin: 0 auto; }
+    #adm h2 { font-family: 'Playfair Display', serif; margin-bottom: 0.8rem; }
+    #adm input, #adm select { padding: 0.7rem 0.9rem; border: 1px solid #e0d4c6; border-radius: 10px; font: inherit; background: white; }
+    #adm .adm-btn { background: var(--rose-vif); color: white; border: none; border-radius: 100px; padding: 0.55rem 1rem; font: 600 0.85rem 'Inter', sans-serif; cursor: pointer; }
+    #adm .adm-btn.alt { background: white; color: var(--anthracite); border: 1px solid #d8cabb; } #adm .adm-btn.red { background: #b5483f; }
+    .adm-day { margin: 1.2rem 0 0.4rem; font-weight: 700; text-transform: capitalize; font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+    .adm-card { background: white; border: 1px solid #eadfd3; border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 0.6rem; }
+    .adm-card.cf { border-left: 5px solid #5a9e6f; } .adm-card.tc { border-left: 5px solid var(--or); } .adm-card.bl { border-left: 5px solid #999; background: #f4f0ea; }
+    .adm-card small { color: var(--gris-moyen); } .adm-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+    .adm-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.6rem 0; }
+
+
+    #adm .adm-in { max-width: 980px; }
+    .cal { display: grid; grid-template-columns: 44px repeat(6, minmax(0,1fr)); gap: 3px; font-size: 0.72rem; }
+    .cal .ch { text-align: center; font-weight: 700; padding: 0.3rem 0; text-transform: capitalize; line-height: 1.2; }
+    .cal .ch.today { color: var(--rose-vif); }
+    .cal .ct { color: var(--gris-moyen); font-size: 0.65rem; display: flex; align-items: center; justify-content: flex-end; padding-right: 3px; }
+    .cal .cc { min-height: 64px; background: white; border: 1px solid #efe6db; border-radius: 8px; padding: 2px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+    .cal .cc.off { background: #eee7dd; cursor: default; opacity: .6; }
+    .cal .cc .plus { color: #cdbfae; text-align: center; margin: auto; font-size: 1rem; }
+    .cal .ev { border: none; border-radius: 6px; padding: 3px 4px; color: white; text-align: left; font: inherit; font-size: 0.68rem; line-height: 1.15; cursor: pointer; overflow: hidden; word-break: break-word; }
+    .cal .ev.M { background: #C4687A; } .cal .ev.C { background: #C9A84C; } .cal .ev.B { background: #999; } .cal .ev.tc { opacity: .72; outline: 2px dashed rgba(255,255,255,.8); outline-offset: -3px; }
+    @media (max-width: 600px) { .cal { grid-template-columns: 34px repeat(6, minmax(0,1fr)); gap: 2px; } .cal .ev { font-size: 0.58rem; padding: 2px; } .cal .cc { min-height: 54px; } #adm { padding: 0.6rem; } }
+
+
+    #adm .adm-in { max-width: 1250px; }
+    .adm-wrap { display: flex; gap: 1rem; align-items: flex-start; } .adm-side { width: 215px; flex: none; } .adm-mainc { flex: 1; min-width: 0; }
+    @media (max-width: 860px) { .adm-wrap { flex-direction: column; } .adm-side { width: 100%; } }
+    .pcm-h { display: flex; align-items: center; justify-content: space-between; font-weight: 700; margin-bottom: .4rem; text-transform: capitalize; }
+    .pcm-h button { border: none; background: none; font-size: 1.2rem; cursor: pointer; padding: 0 .4rem; }
+    .pcm { display: grid; grid-template-columns: repeat(7,1fr); font-size: .75rem; text-align: center; }
+    .pcm span { padding: .32rem 0; cursor: pointer; border-radius: 6px; color: var(--anthracite); } .pcm span.dn { font-weight: 700; color: var(--gris-moyen); cursor: default; } .pcm span.out { color: #c4b8aa; }
+    .pcm span.wk { background: #d9f0dc; border-radius: 0; } .pcm span.sel { background: #3d9b57; color: white; border-radius: 6px; } .pcm span.td { outline: 1.5px solid var(--rose-vif); outline-offset: -2px; }
+    .pc-collab { margin-top: 1rem; display: flex; flex-direction: column; gap: .35rem; font-size: .88rem; } .pc-collab label { display: flex; align-items: center; gap: .4rem; cursor: pointer; } .pc-collab i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .pc-legend { margin-top: 1rem; font-size: .72rem; color: var(--gris-moyen); line-height: 1.9; } .pc-legend span { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .pc { margin-top: .6rem; background: white; border: 1px solid #e6dccf; border-radius: 10px; overflow: hidden; }
+    .pc-head, .pc-body { display: grid; } .pc-head { border-bottom: 1px solid #e6dccf; position: sticky; top: 0; background: white; z-index: 3; }
+    .pc-dh { padding: .55rem .3rem; font-weight: 700; font-size: .85rem; text-transform: capitalize; border-left: 3px solid #3d9b57; margin: .35rem 0 .35rem .2rem; } .pc-dh.today { color: #3d9b57; }
+    .pc-ax { position: relative; } .pc-ax span { position: absolute; right: 6px; font-size: .68rem; color: var(--gris-moyen); transform: translateY(-50%); }
+    .pc-col { position: relative; border-left: 1px solid #ece4d9; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .pc-hatch { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(135deg, #f1ece4 0, #f1ece4 4px, #fbf8f3 4px, #fbf8f3 8px); pointer-events: none; }
+    .pc-now { position: absolute; left: 0; right: 0; border-top: 2px solid #e5484d; pointer-events: none; z-index: 2; }
+    .pc-ev { position: absolute; border: 1px solid rgba(255,255,255,.7); border-radius: 6px; padding: 3px 5px; color: white; text-align: left; font: inherit; font-size: .72rem; line-height: 1.22; overflow: hidden; cursor: pointer; box-sizing: border-box; z-index: 1; }
+    .pc-ev b { font-weight: 700; } .pc-ev.tc { outline: 2px dashed rgba(60,40,40,.55); outline-offset: -3px; }
+    .pc-ev.k1 { background: #dd6aa5; } .pc-ev.k2 { background: #74cfc7; } .pc-ev.k3 { background: #72b0e6; } .pc-ev.k4 { background: #fbc99a; color: #4a2e12; } .pc-ev.k5 { background: #b9a5df; } .pc-ev.k0 { background: #9aa3a0; }
+
+    /* AGENDA - TÉLÉPHONE */
+    #admMenu, .ad-p { display: none; }
+    @media (max-width: 700px) {
+      #adm { padding: .5rem; }
+      #adm h2 { font-size: 1.15rem; margin-bottom: .3rem; }
+      #admMenu { display: inline-block; }
+      #admSide { display: none; } #admSide.open { display: block; background: white; border: 1px solid #eadfd3; border-radius: 14px; padding: .8rem; margin-bottom: .5rem; }
+      .pc-legend { display: none; }
+      .adm-mainc > .adm-row { gap: .35rem; margin: .3rem 0; }
+      .adm-mainc > .adm-row .adm-btn { padding: .5rem .75rem; }
+      #wLabel { order: 5; flex-basis: 100% !important; font-size: .82rem; min-width: 0 !important; }
+      #admRef { display: none; }
+      #admAdd { position: fixed; right: 16px; bottom: 18px; z-index: 10001; width: 58px; height: 58px; border-radius: 50%; padding: 0; font-size: 1.9rem; box-shadow: 0 6px 18px rgba(158,63,82,.45); }
+      #admAdd .ad-t { display: none; } #admAdd .ad-p { display: inline; }
+      .pc-head, .pc-body { --x: 0; }
+      #adm .adm-actions .adm-btn { flex: 1 1 45%; text-align: center; padding: .75rem .6rem; }
+      #admModal { align-items: flex-end !important; padding: 0 !important; }
+      #admModalIn { width: 100% !important; max-width: 100% !important; border-radius: 18px 18px 0 0 !important; max-height: 92vh; overflow-y: auto; }
+      #adm input, #adm select { font-size: 16px; }
+      .pc-ev { font-size: .72rem; }
+    }
+    @media (max-width: 600px) { .pc-ev { font-size: .6rem; padding: 2px 3px; } .pc-dh { font-size: .72rem; } }
+
+    @media (max-width: 768px) {
+      .hero-image-col { display: none; }
+      .hero-content { max-width: 100%; }
+      .stats-bar { flex-wrap: wrap; }
+      .stat-item { min-width: 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .galerie-grid { grid-template-columns: 1fr 1fr; }
+      .galerie-item.large { grid-column: span 2; aspect-ratio: 1; }
+      .equipe-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+
+<!-- POPUP NOEL -->
+<div class="popup-overlay" id="popupOverlay" onclick="closePopupOutside(event)">
+  <div class="popup-box bn-box xm-box">
+    <button class="popup-close bn-close" onclick="closePopup()" aria-label="Fermer">✕</button>
+    <div class="xm-snow" aria-hidden="true"><i>❄</i><i>✦</i><i>❄</i><i>✦</i><i>❄</i><i>✦</i></div>
+    <div class="bn-inner">
+      <p class="bn-script">Institut</p>
+      <p class="bn-brand">LES COPINES</p>
+      <p class="bn-tagline">Beauté • Bien-être • Confiance</p>
+      <div class="xm-star">🎄</div>
+      <h2 class="xm-title">Joyeux Noël</h2>
+      <p class="xm-sub">Pensez à vos cadeaux&nbsp;!</p>
+      <p class="bn-offer">Offrez (ou offrez-vous) un moment de douceur et de bien-être : une jolie idée cadeau pour celles que vous aimez.</p>
+      <div class="bn-values">
+        <div><span>🎁</span>Idées<br>cadeaux</div>
+        <div><span>💅</span>Beauté<br>des mains</div>
+        <div><span>✨</span>Regard<br>&amp; cils</div>
+        <div><span>🤍</span>Douceur<br>&amp; détente</div>
+      </div>
+      <a href="#reservation" class="bn-btn" onclick="closePopup()">Réserver mon moment ♡</a>
+      <span class="popup-close-btn" onclick="closePopup()">Continuer vers le site</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function closePopup() {
+    document.getElementById('popupOverlay').style.display = 'none';
+  }
+  function closePopupOutside(e) {
+    if (e.target === document.getElementById('popupOverlay')) closePopup();
+  }
+  // Fermeture automatique après 20s
+  setTimeout(closePopup, 20000);
+</script>
+
+<div id="adm"><div class="adm-in">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Agenda Les Copines</h2><div class="adm-row" style="margin:0"><button class="adm-btn alt" id="admOut" style="display:none">Se déconnecter</button><button class="adm-btn alt" id="admClose">Fermer</button></div></div>
+  <div id="admLogin"><div class="adm-row"><input type="email" id="admMail" placeholder="Email" autocomplete="username"><input type="password" id="admPass" placeholder="Mot de passe" autocomplete="current-password"><button class="adm-btn" id="admGo">Se connecter</button></div><p id="admErr" style="color:#b5483f"></p></div>
+  <div id="admMain" style="display:none"><div class="adm-wrap">
+    <aside class="adm-side" id="admSide">
+      <div id="pcMini"></div>
+      <div class="pc-collab"><b>Collaboratrices</b>
+        <label><input type="checkbox" id="cbM" checked> <i style="background:#C4687A"></i> Marine</label>
+        <label><input type="checkbox" id="cbC" checked> <i style="background:#C9A84C"></i> Chloé</label></div>
+      <div class="pc-legend"><span style="background:#dd6aa5"></span>Remplissage<br><span style="background:#74cfc7"></span>Semi-permanent / pieds<br><span style="background:#72b0e6"></span>Pose / extension<br><span style="background:#fbc99a"></span>Rehaussement / teinture<br><span style="background:#b9a5df"></span>Épilation<br><span style="background:#9aa3a0"></span>Bloqué</div>
+      <button class="adm-btn alt" id="admCli" style="margin-top:.8rem;width:100%">👥 Clients</button>
+      <button class="adm-btn alt" id="admPrest" style="margin-top:.5rem;width:100%">🛠 Prestations et durées</button>
+      <button class="adm-btn alt" id="admCfg" style="margin-top:.5rem;width:100%">⚙️ Horaires</button>
+    </aside>
+    <div class="adm-mainc">
+      <div class="adm-row" style="align-items:center">
+        <button class="adm-btn alt" id="admMenu">☰</button><button class="adm-btn alt" id="admToday">Aujourd'hui</button><button class="adm-btn alt" id="wPrev">‹</button><button class="adm-btn alt" id="wNext">›</button>
+        <b id="wLabel" style="flex:1;min-width:140px"></b>
+        <button class="adm-btn alt" id="admView">Vue jour</button><button class="adm-btn" id="admAdd"><span class="ad-t">＋ Rendez-vous</span><span class="ad-p">＋</span></button><button class="adm-btn alt" id="admRef">↻</button>
+      </div>
+      <div id="admList"></div>
+    </div>
+  </div></div>
+  <div id="admModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10001;align-items:center;justify-content:center;padding:1rem"><div id="admModalIn" style="background:white;border-radius:16px;padding:1.2rem;max-width:460px;width:100%;max-height:88vh;overflow-y:auto"></div></div>
+</div></div>
+<nav>
+  <a href="#" class="nav-logo">Les Copines</a>
+  <ul class="nav-links">
+    <li><a href="#prestations">Prestations</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#equipe">L'équipe</a></li>
+    <li><a href="#contact">Horaires</a></li>
+    <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-bg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="80" fill="#c4687a"/>
+    <circle cx="700" cy="80" r="120" fill="#c4687a"/>
+    <circle cx="400" cy="500" r="100" fill="#c4687a"/>
+    <circle cx="650" cy="350" r="60" fill="#9e3f52"/>
+    <ellipse cx="200" cy="400" rx="70" ry="40" fill="#c4687a" transform="rotate(-30 200 400)"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Institut de beauté · Bonne (74)</p>
+    <h1>Votre beauté,<br />entre <em>copines</em></h1>
+    <p class="hero-desc">
+      Onglerie, extensions de cils, soins esthétiques — Marine et Chloé vous reçoivent dans une ambiance chaleureuse et passionnée à Bonne, en Haute-Savoie.
+    </p>
+    <div class="hero-actions">
+      <a href="#reservation" class="btn-primary">Prendre rendez-vous</a>
+      <a href="#prestations" class="btn-secondary">Voir nos soins</a>
+    </div>
+  </div>
+
+  <div class="hero-image-col">
+    <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:2rem;">
+      <img src="data:image/png;base64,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" alt="Logo Les Copines" style="max-width:420px;width:85%;object-fit:contain;filter:drop-shadow(0 8px 32px rgba(196,104,122,0.18));" />
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">+10</span>
+    <span class="stat-label">Années d'expérience</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">2</span>
+    <span class="stat-label">Esthéticiennes diplômées</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">5★</span>
+    <span class="stat-label">Avis clients</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">6j/7</span>
+    <span class="stat-label">Ouvert du lundi au samedi</span>
+  </div>
+</div>
+
+<!-- PRESTATIONS -->
+<section id="prestations">
+  <p class="section-eyebrow">Ce que nous faisons</p>
+  <h2 class="section-title">Nos prestations</h2>
+  <p class="section-sub">Des soins maîtrisés de A à Z, avec les produits et techniques les plus actuels.</p>
+
+  <div class="menu-list">
+
+    <div class="menu-category">
+      <div class="menu-cat-header">
+        <span class="menu-cat-icon">💅</span>
+        <h3 class="menu-cat-title">Beauté Mains &amp; Pieds</h3>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="menu-name">Pose avec rallongement</span><span class="menu-dots"></span><span class="menu-price">70 €</span></div>
+        <div class="menu-item"><span class="menu-name">Pose sur ongles naturels</span><span class="menu-dots"></span><span class="menu-price">55 €</span></div>
+        <div class="menu-item"><span class="menu-name">Pose semi-permanent</span><span class="menu-dots"></span><span class="menu-price">42 €</span></div>
+        <div class="menu-item"><span class="menu-name">Manucure simple</span><span class="menu-dots"></span><span class="menu-price">25 €</span></div>
+        <div class="menu-item"><span class="menu-name">Dépose semi / gel</span><span class="menu-dots"></span><span class="menu-price">20 / 25 €</span></div>
+        <div class="menu-item"><span class="menu-name">Remplissage taille S</span><span class="menu-dots"></span><span class="menu-price">46 €</span></div>
+        <div class="menu-item"><span class="menu-name">Remplissage taille M</span><span class="menu-dots"></span><span class="menu-price">50 €</span></div>
+        <div class="menu-item"><span class="menu-name">Remplissage taille L</span><span class="menu-dots"></span><span class="menu-price">55 €</span></div>
+        <div class="menu-item"><span class="menu-name">French / Babyboomer</span><span class="menu-dots"></span><span class="menu-price">+ 5 €</span></div>
+        <div class="menu-item"><span class="menu-name">Réparation ongle</span><span class="menu-dots"></span><span class="menu-price">sur devis</span></div>
+        <div class="menu-item"><span class="menu-name">Soin anti-callosités</span><span class="menu-dots"></span><span class="menu-price">39 €</span></div>
+        <div class="menu-item"><span class="menu-name">Soin anti-callosité &amp; semi</span><span class="menu-dots"></span><span class="menu-price">69 €</span></div>
+      </div>
+    </div>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-category">
+      <div class="menu-cat-header">
+        <span class="menu-cat-icon">👁️</span>
+        <h3 class="menu-cat-title">Beauté du Regard</h3>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="menu-name">Extension cil à cil</span><span class="menu-dots"></span><span class="menu-price">80 €</span></div>
+        <div class="menu-item"><span class="menu-name">Remplissage cil à cil</span><span class="menu-dots"></span><span class="menu-price">45 €</span></div>
+        <div class="menu-item"><span class="menu-name">Extension Volume Mixte</span><span class="menu-dots"></span><span class="menu-price">90 €</span></div>
+        <div class="menu-item"><span class="menu-name">Remplissage Mixte</span><span class="menu-dots"></span><span class="menu-price">50 €</span></div>
+        <div class="menu-item"><span class="menu-name">Extension Volume 3D/4D</span><span class="menu-dots"></span><span class="menu-price">100 €</span></div>
+        <div class="menu-item"><span class="menu-name">Remplissage Volume</span><span class="menu-dots"></span><span class="menu-price">55 €</span></div>
+        <div class="menu-item"><span class="menu-name">Rehaussement de cils</span><span class="menu-dots"></span><span class="menu-price">39 €</span></div>
+        <div class="menu-item"><span class="menu-name">Rehaussement &amp; teinture</span><span class="menu-dots"></span><span class="menu-price">55 €</span></div>
+        <div class="menu-item"><span class="menu-name">Teinture cils ou sourcils</span><span class="menu-dots"></span><span class="menu-price">15 €</span></div>
+        <div class="menu-item"><span class="menu-name">Retouche extension</span><span class="menu-dots"></span><span class="menu-price">à partir de 20 €</span></div>
+        <div class="menu-item"><span class="menu-name">Dépose extensions</span><span class="menu-dots"></span><span class="menu-price">30 €</span></div>
+      </div>
+    </div>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-category">
+      <div class="menu-cat-header">
+        <span class="menu-cat-icon">🪷</span>
+        <h3 class="menu-cat-title">Épilation</h3>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="menu-name">Sourcils</span><span class="menu-dots"></span><span class="menu-price">13 €</span></div>
+        <div class="menu-item"><span class="menu-name">Lèvres</span><span class="menu-dots"></span><span class="menu-price">10 €</span></div>
+        <div class="menu-item"><span class="menu-name">Aisselles</span><span class="menu-dots"></span><span class="menu-price">10 €</span></div>
+        <div class="menu-item"><span class="menu-name">Maillot complet</span><span class="menu-dots"></span><span class="menu-price">25 €</span></div>
+        <div class="menu-item"><span class="menu-name">Demi-jambes</span><span class="menu-dots"></span><span class="menu-price">20 €</span></div>
+        <div class="menu-item"><span class="menu-name">Jambes complètes</span><span class="menu-dots"></span><span class="menu-price">30 €</span></div>
+        <div class="menu-item"><span class="menu-name">Dos ou Torse</span><span class="menu-dots"></span><span class="menu-price">20 €</span></div>
+        <div class="menu-item"><span class="menu-name">Dos &amp; Torse</span><span class="menu-dots"></span><span class="menu-price">35 €</span></div>
+        <div class="menu-item menu-item-forfait"><span class="menu-name">Forfait</span><span class="menu-dots"></span><span class="menu-price menu-price-promo">−15 %</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" style="background:var(--rose-pale);text-align:center;">
+  <p class="section-eyebrow">Nos réalisations</p>
+  <h2 class="section-title">La galerie</h2>
+  <p class="section-sub" style="margin:0 auto 2rem;">Retrouvez toutes nos créations sur Instagram !</p>
+  <a href="https://www.instagram.com/les.copines_institut_bonne/" target="_blank" style="display:inline-flex;align-items:center;gap:0.7rem;background:#C4687A;color:white;text-decoration:none;padding:0.9rem 2rem;border-radius:100px;font-size:1rem;font-weight:600;transition:background 0.2s;" onmouseover="this.style.background='#9E3F52'" onmouseout="this.style.background='#C4687A'">
+    📸 @les.copines_institut_bonne
+  </a>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation" style="background:var(--creme);">
+  <p class="section-eyebrow">Réservation en ligne</p>
+  <h2 class="section-title">Prendre rendez-vous</h2>
+
+  <div class="pl" id="pl">
+    <div class="pl-head">
+      <button type="button" class="pl-back" id="plBack" aria-label="Retour">‹</button>
+      <div class="pl-title" id="plTitle">Choisir une prestation</div>
+      <div class="pl-dots" id="plDots"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- 1 PRESTATION -->
+    <div class="pl-step" data-step="0"><div id="plCats"></div></div>
+
+    <!-- 2 PRO -->
+    <div class="pl-step" data-step="1" hidden>
+      <button type="button" class="pl-row pl-pro" data-pro="Marine"><span class="pl-av">🌸</span><span><b>Marine</b><small>Onglerie · Cils · Épilation · Tatouage des sourcils</small><small class="pl-nx"></small></span><em>›</em></button>
+      <button type="button" class="pl-row pl-pro" data-pro="Chloé"><span class="pl-av" style="background:#C9A84C">🌼</span><span><b>Chloé</b><small>Onglerie · Cils · Épilation</small><small class="pl-nx"></small></span><em>›</em></button>
+      <button type="button" class="pl-row pl-pro" data-pro="Peu importe"><span class="pl-av" style="background:#bbb">✨</span><span><b>Sans préférence</b><small>La première disponible</small><small class="pl-nx"></small></span><em>›</em></button>
+    </div>
+
+    <!-- 3 DATE + HEURE -->
+    <div class="pl-step" data-step="2" hidden>
+      <div class="pl-next" id="plNext" hidden></div>
+      <div class="pl-days" id="plDays"></div>
+      <div class="pl-slots" id="plSlots"></div>
+    </div>
+
+    <!-- 4 INFOS -->
+    <div class="pl-step" data-step="3" hidden>
+      <form name="rdv" id="rdvForm">
+                        <input type="hidden" name="prestation" id="fPresta"><input type="hidden" name="esthéticienne" id="fPro">
+        <input type="hidden" name="date" id="fDate"><input type="hidden" name="créneau" id="fHeure">
+        <div class="pl-recap" id="plRecap"></div>
+        <input type="text" name="nom" placeholder="Prénom et nom" required autocomplete="name">
+        <input type="tel" name="téléphone" placeholder="Téléphone" required autocomplete="tel">
+        <input type="email" name="email" placeholder="Email" required autocomplete="email">
+        <textarea name="message" rows="2" placeholder="Message (facultatif)"></textarea>
+        <button type="submit" class="pl-cta" id="rdvBtn">Réserver</button>
+        <p class="pl-note">Nous vous confirmons le rendez-vous par SMS ou téléphone.</p>
+      </form>
+    </div>
+
+    <div class="pl-done" id="plDone" hidden></div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section id="equipe">
+  <p class="section-eyebrow">Qui sommes-nous</p>
+  <h2 class="section-title">L'équipe</h2>
+  <p class="section-sub">Deux passionnées, une amitié, un seul objectif : vous faire vous sentir belle et chouchoutée.</p>
+
+  <div class="equipe-grid">
+    <div class="equipe-card">
+      <div class="equipe-avatar marine-av">🌸</div>
+      <div class="equipe-info">
+        <h3>Marine</h3>
+        <span class="equipe-badge">Diplômée depuis 2013</span>
+        <p>Spécialiste en onglerie et extensions de cils, Marine apporte son expérience et son sens du détail à chaque prestation.</p>
+        <p class="equipe-contact">📞 06 89 67 84 25</p>
+      </div>
+    </div>
+    <div class="equipe-card">
+      <div class="equipe-avatar chloe-av">🌼</div>
+      <div class="equipe-info">
+        <h3>Chloé</h3>
+        <span class="equipe-badge">Diplômée depuis 2020</span>
+        <p>Passionnée de beauté du regard et de soins esthétiques, Chloé complète parfaitement le duo avec créativité et bonne humeur.</p>
+        <p class="equipe-contact">📞 07 85 55 93 44</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORAIRES & CONTACT -->
+<section id="contact">
+  <div>
+    <p class="section-eyebrow">Quand nous trouver</p>
+    <h2 class="section-title">Horaires d'ouverture</h2>
+    <ul class="horaires-list">
+      <li><span class="day">Lundi</span>       <span>9h – 18h</span></li>
+      <li><span class="day">Mardi</span>        <span>9h – 18h</span></li>
+      <li><span class="day">Mercredi</span>     <span>9h – 16h</span></li>
+      <li><span class="day">Jeudi</span>        <span>9h – 18h</span></li>
+      <li><span class="day">Vendredi</span>     <span>9h – 18h</span></li>
+      <li><span class="day">Samedi</span>       <span>8h – 16h30</span></li>
+      <li><span class="day">Dimanche</span>     <span class="closed">Fermé</span></li>
+    </ul>
+  </div>
+
+  <div>
+    <p class="section-eyebrow">Nous contacter</p>
+    <h2 class="section-title">Où nous trouver</h2>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Adresse</div>
+          <div class="contact-item-value">9 avenue du Fer à Cheval · 74380 Bonne</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Téléphone</div>
+          <div class="contact-item-value"><a href="tel:0689678425">06 89 67 84 25</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="mailto:lescopines.bonne@gmail.com">lescopines.bonne@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="http://Facebook.com/MarineOngles2020" target="_blank" class="social-btn" title="Facebook">📘</a>
+      <a href="https://www.instagram.com/les.copines_institut_bonne/" target="_blank" class="social-btn" title="Instagram">📸</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <h2>Prête pour votre moment cocooning ?</h2>
+  <p>Réservez en ligne en quelques secondes, 24h/24.</p>
+  <a href="#reservation" class="btn-white">Réserver mon rendez-vous</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2024 Institut Les Copines · Bonne (74) · Tous droits réservés
+</footer>
+
+<script>
+(function(){
+  var st={presta:null,pro:null,date:null,heure:null}, step=0;
+  var titles=['Choisir une prestation','Choisir une esthéticienne','Choisir une date et une heure','Vos coordonnées'];
+  var $=function(id){return document.getElementById(id);};
+  // 1. prestations depuis la carte des prix
+  var cats=$('plCats'), PD={};
+  function buildCats(){
+    cats.innerHTML=''; PD={};
+    document.querySelectorAll('.menu-category').forEach(function(c){
+      var h=document.createElement('div'); h.className='pl-cat'; h.textContent=c.querySelector('.menu-cat-title').textContent; cats.appendChild(h);
+      c.querySelectorAll('.menu-item:not(.menu-item-forfait)').forEach(function(it){
+        var n=it.querySelector('.menu-name').textContent, pr=it.querySelector('.menu-price').textContent; if(it.dataset.duree) PD[n]=+it.dataset.duree;
+        var b=document.createElement('button'); b.type='button'; b.className='pl-row';
+        b.innerHTML='<span><b></b></span><span class="pl-price"></span><em>›</em>';
+        b.querySelector('b').textContent=n; b.querySelector('.pl-price').textContent=pr;
+        b.onclick=function(){st.presta=n+' ('+pr+')'; st.dur=dureeFor(n); go(1); showNextPro();};
+        cats.appendChild(b);
+      });
+    });
+  }
+  function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+  function renderMenu(rows){
+    if(!rows||!rows.length) return; var order=[], by={};
+    rows.sort(function(a,b){return a.ordre-b.ordre;}).forEach(function(r){ if(!by[r.categorie]){ by[r.categorie]=[]; order.push(r.categorie); } by[r.categorie].push(r); });
+    var ic=function(c){ c=c.toLowerCase(); return c.indexOf('mains')>=0||c.indexOf('ongle')>=0?'💅':c.indexOf('regard')>=0||c.indexOf('cil')>=0?'👁️':c.indexOf('pilation')>=0?'🪷':'✨'; };
+    var h='';
+    order.forEach(function(c,i){ if(i) h+='<div class="menu-divider"></div>';
+      h+='<div class="menu-category"><div class="menu-cat-header"><span class="menu-cat-icon">'+ic(c)+'</span><h3 class="menu-cat-title">'+esc(c)+'</h3></div><div class="menu-items">';
+      by[c].forEach(function(r){ var f=r.duree===0; h+='<div class="menu-item'+(f?' menu-item-forfait':'')+'" data-duree="'+r.duree+'"><span class="menu-name">'+esc(r.nom)+'</span><span class="menu-dots"></span><span class="menu-price'+(f?' menu-price-promo':'')+'">'+esc(r.prix)+'</span></div>'; });
+      h+='</div></div>'; });
+    document.querySelector('.menu-list').innerHTML=h; buildCats();
+  }
+  window.__loadPrest=function(){ return api('rpc/get_prestations',{method:'POST',body:{}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(renderMenu).catch(function(){}); };
+  buildCats();
+  document.querySelectorAll('.pl-pro').forEach(function(b){ b.onclick=function(){st.pro=b.dataset.pro; buildDays(); showNextBanner(); go(2);}; });
+  // 3. jours / créneaux
+  var CFG={}, RY={}, tmin=function(h){var a=h.split('h');return (+a[0])*60+(+(a[1]||0));};
+  function defCfg(){ var c={}; ['Marine','Chloé'].forEach(function(p){ c[p]={}; for(var d=1;d<=7;d++) c[p][d]=d===7?[]:d===3?['9h','10h30','12h','13h30']:d===6?['9h','10h30','12h','13h30','15h']:['9h','10h30','12h','13h30','15h','16h30']; }); return c; }
+  function cfgLoad(cb){
+    api('rpc/get_horaires',{method:'POST',body:{}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(rows){
+      if(!rows.length) throw 0; CFG={Marine:{},'Chloé':{}}; RY={Marine:{},'Chloé':{}}; rows.forEach(function(x){ CFG[x.pro][x.dow]=x.heures||[]; RY[x.pro][x.dow]=x.rythme||'toutes'; });
+    }).catch(function(){ CFG=defCfg(); }).then(cb);
+  }
+  function isoWeek(d){ var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); var n=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n); var y0=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return Math.ceil(((t-y0)/86400000+1)/7); }
+  function applies(r,d){ if(!r||r==='toutes') return true; var w=isoWeek(d); return r==='paires'?w%2===0:w%2===1; }
+  function heuresFor(pros,dow,date){ var o={}; pros.forEach(function(p){ if(date&&!applies((RY[p]||{})[dow],date)) return; ((CFG[p]||{})[dow]||[]).forEach(function(h){o[h]=1;}); }); return Object.keys(o).sort(function(a,b){return tmin(a)-tmin(b);}); }
+  var mineList=function(){return st.pro==='Peu importe'?['Marine','Chloé']:[st.pro];};
+  var fmt=function(m){var h=Math.floor(m/60),mn=m%60;return h+'h'+(mn?('0'+mn).slice(-2):'');};
+  var jn=['dim','lun','mar','mer','jeu','ven','sam'], mn=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
+  var iso=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);};
+  function buildDays(){ cfgLoad(buildDays2); }
+  function buildDays2(){
+    var box=$('plDays'); box.innerHTML=''; $('plSlots').innerHTML=''; st.date=null;
+    var d=new Date(); var first=null;
+    var maxD=new Date(); maxD.setMonth(maxD.getMonth()+1); maxD.setHours(23,59,59,0);
+    for(var i=1;i<=62;i++){
+      var x=new Date(); x.setDate(d.getDate()+i); if(x>maxD) break; if(!heuresFor(mineList(),x.getDay()||7,x).length) continue;
+      var b=document.createElement('button'); b.type='button'; b.className='pl-day';
+      b.innerHTML='<small>'+jn[x.getDay()]+'</small><b>'+x.getDate()+'</b><em>'+mn[x.getMonth()]+'</em>';
+      (function(x,b){ b.onclick=function(){ box.querySelectorAll('.on').forEach(function(o){o.classList.remove('on');}); b.classList.add('on'); st.date=x; slots(x); }; })(x,b);
+      box.appendChild(b); if(!first) first=b;
+    }
+    if(first) first.click(); else $('plSlots').innerHTML='<p class="pl-empty">Aucune disponibilité pour le moment. Appelez-nous 🌸</p>';
+  }
+  var SB='https://wqboisiythtokysxtqmu.supabase.co', KEY='sb_publishable_yvwd6Hdqm7kqPTmKty5pcQ_Cau9hIvz';
+  function api(path,opt){ opt=opt||{}; var h={apikey:KEY,'Content-Type':'application/json'}; if(opt.token) h.Authorization='Bearer '+opt.token; if(opt.prefer) h.Prefer=opt.prefer;
+    return fetch(SB+'/rest/v1/'+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined}); }
+  window.__api=api; window.__SB=SB; window.__KEY=KEY;
+  function dureeFor(n){ if(PD[n]) return PD[n]; n=n.toLowerCase();
+    if(n.indexOf('dépose')>=0) return 30; if(n.indexOf('rallongement')>=0) return 120; if(n.indexOf('sur ongles naturels')>=0) return 105; if(n.indexOf('pose semi')>=0) return 75;
+    if(n.indexOf('manucure')>=0) return 45; if(n.indexOf('callosit')>=0&&n.indexOf('semi')>=0) return 105; if(n.indexOf('callosit')>=0) return 45;
+    if(n.indexOf('dépose')>=0) return 30; if(n.indexOf('french')>=0) return 15; if(n.indexOf('réparation')>=0) return 30;
+    if(n.indexOf('remplissage')>=0) return 90; if(n.indexOf('volume 3d')>=0) return 150; if(n.indexOf('extension')>=0) return 120;
+    if(n.indexOf('retouche')>=0) return 45; if(n.indexOf('rehaussement')>=0&&n.indexOf('teinture')>=0) return 75; if(n.indexOf('rehaussement')>=0) return 60;
+    if(n.indexOf('teinture')>=0) return 30; if(n.indexOf('sourcils')>=0||n.indexOf('lèvres')>=0||n.indexOf('aisselles')>=0) return 15;
+    if(n.indexOf('jambes complètes')>=0) return 45; return 30; }
+  window.__dureeFor=dureeFor;
+  /* prochain créneau disponible */
+  var NEXT=null, nxFmt=function(d,h){ return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+h; };
+  function computeNext(){
+    return new Promise(function(res){ cfgLoad(function(){
+      var from=new Date(); from.setDate(from.getDate()+1); var to=new Date(); to.setMonth(to.getMonth()+1); to.setHours(23,59,59,0);
+      api('rpc/creneaux_pris_periode',{method:'POST',body:{p_from:iso(from),p_to:iso(to)}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(rows){
+        var out={Marine:null,'Chloé':null,'Peu importe':null}, dur=st.dur||90;
+        for(var i=1;i<=62;i++){ var x=new Date(); x.setDate(x.getDate()+i); if(x>to) break; var dn=x.getDay()||7, day=iso(x);
+          ['Marine','Chloé'].forEach(function(p){ if(out[p]||!applies((RY[p]||{})[dn],x)) return;
+            ((CFG[p]||{})[dn]||[]).slice().sort(function(a,b){return tmin(a)-tmin(b);}).some(function(h){ var a0=tmin(h), a1=a0+dur;
+              var busy=rows.some(function(r){ if(r.pro!==p||r.jour!==day) return false; var b0=tmin(r.heure), b1=b0+(r.duree||90); return a0<b1&&b0<a1; });
+              if(!busy){ out[p]={date:x,h:h,pro:p}; return true; } return false; }); });
+          if(!out['Peu importe']){ var c=[out.Marine,out['Chloé']].filter(function(v){return v&&iso(v.date)===day;}).sort(function(a,b){return tmin(a.h)-tmin(b.h);})[0]; if(c) out['Peu importe']=c; }
+          if(out.Marine&&out['Chloé']&&out['Peu importe']) break; }
+        NEXT=out; res(out); }).catch(function(){ NEXT=null; res(null); }); }); });
+  }
+  function showNextPro(){
+    computeNext().then(function(o){ document.querySelectorAll('.pl-pro').forEach(function(b){ var n=b.querySelector('.pl-nx'); var v=o&&o[b.dataset.pro]; n.textContent=v?('⚡ Prochaine dispo : '+nxFmt(v.date,v.h)):(o?'Aucune dispo ce mois-ci':''); }); });
+  }
+  function showNextBanner(){
+    var box=$('plNext'); box.hidden=true; var v=NEXT&&NEXT[st.pro]; if(!v) return;
+    box.innerHTML='<span>⚡ <b>Prochain créneau disponible</b><br>'+nxFmt(v.date,v.h)+'</span><button type="button">Réserver</button>'; box.hidden=false;
+    box.querySelector('button').onclick=function(){ st.date=v.date; st.heure=v.h; st.proFinal=v.pro; recap(); go(3); };
+  }
+  function slots(x){
+    var box=$('plSlots'); box.innerHTML='<p class="pl-empty">Chargement des disponibilités…</p>';
+    var day=iso(x), mine=st.pro==='Peu importe'?['Marine','Chloé']:[st.pro];
+    api('rpc/creneaux_pris',{method:'POST',body:{p_jour:day}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(rows){
+      if(iso(st.date)!==day) return;
+      box.innerHTML=''; var n=0;
+      heuresFor(mine,x.getDay()||7,x).forEach(function(h){
+        var a0=tmin(h), a1=a0+(st.dur||90);
+        var libre=mine.filter(function(p){return !rows.some(function(r){var b0=tmin(r.heure), b1=b0+(r.duree||90); return r.pro===p&&a0<b1&&b0<a1;});});
+        if(!libre.length) return; n++;
+        var b=document.createElement('button'); b.type='button'; b.className='pl-slot'; b.textContent=h;
+        b.onclick=function(){ st.heure=h; st.proFinal=libre[0]; recap(); go(3); }; box.appendChild(b);
+      });
+      if(!n) box.innerHTML='<p class="pl-empty">Complet ce jour-là, essayez un autre jour 🌸</p>';
+    }).catch(function(){ box.innerHTML='<p class="pl-empty">Impossible de charger les disponibilités.<br>Appelez-nous : Marine 06 89 67 84 25 · Chloé 07 85 55 93 44</p>'; });
+  }
+  var longDate=function(x){return x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});};
+  function recap(){
+    $('plRecap').innerHTML='<b>'+st.presta+'</b><br>avec '+st.proFinal+'<br>'+longDate(st.date)+' à '+st.heure;
+    $('fPresta').value=st.presta; $('fPro').value=st.proFinal; $('fDate').value=iso(st.date); $('fHeure').value=st.heure;
+  }
+  function go(n){
+    step=n; document.querySelectorAll('.pl-step').forEach(function(e){e.hidden=(+e.dataset.step!==n);});
+    $('plTitle').textContent=titles[n]; $('plBack').style.visibility=n?'visible':'hidden';
+    document.querySelectorAll('#plDots i').forEach(function(d,i){d.className=i<=n?'on':'';});
+    $('plDone').hidden=true; var t=$('pl'); if(n>0||window.scrollY>0) t.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('plBack').onclick=function(){ if(step>0) go(step-1); };
+  go(0); window.scrollTo(0,window.scrollY); window.__loadPrest();
+  // 4. envoi
+  var f=$('rdvForm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var btn=$('rdvBtn'); btn.disabled=true; btn.textContent='Envoi…';
+    var fd=new FormData(f);
+    var body={pro:st.proFinal,jour:iso(st.date),heure:st.heure,prestation:st.presta,duree:st.dur||90,nom:fd.get('nom'),telephone:fd.get('téléphone'),email:fd.get('email'),message:fd.get('message')||null};
+    api('rdv',{method:'POST',body:body,prefer:'return=minimal'}).then(function(r){
+      if(r.status===409){ alert("Ce créneau vient d'être réservé par une autre cliente. Choisissez-en un autre."); btn.disabled=false; btn.textContent='Réserver'; slots(st.date); go(2); return; }
+      if(!r.ok) throw 0;
+      document.querySelectorAll('.pl-step').forEach(function(e){e.hidden=true;});
+      var d=$('plDone'); d.hidden=false; $('plTitle').textContent='Rendez-vous réservé'; $('plBack').style.visibility='hidden';
+      d.innerHTML='<div class="big">💌</div><b>Merci '+body.nom+' !</b><br>Votre rendez-vous du '+longDate(st.date)+' à '+st.heure+' avec '+st.proFinal+' est bien réservé. À très bientôt !<br><br><button type="button" class="pl-cta" id="plIcs" style="padding:0.8rem 1.4rem">📅 Ajouter à mon calendrier</button>';
+      $('plIcs').onclick=function(){
+        var ymd=iso(st.date).replace(/-/g,''), hm=st.heure.split('h'), sm=(+hm[0])*60+(+(hm[1]||0)), em=sm+90;
+        var f2=function(m){return ('0'+Math.floor(m/60)).slice(-2)+('0'+m%60).slice(-2)+'00';};
+        var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Les Copines//FR','BEGIN:VEVENT','UID:'+Date.now()+'@lescopines','DTSTAMP:'+ymd+'T000000',
+          'DTSTART;TZID=Europe/Paris:'+ymd+'T'+f2(sm),'DTEND;TZID=Europe/Paris:'+ymd+'T'+f2(em),'SUMMARY:Institut Les Copines - '+st.presta,
+          'LOCATION:9 avenue du Fer à Cheval 74380 Bonne',"DESCRIPTION:Institut Les Copines",'END:VEVENT','END:VCALENDAR'].join('\r\n');
+        var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='rdv-les-copines.ics'; a.click();
+      };
+    }).catch(function(){ btn.disabled=false; btn.textContent='Réserver'; alert("L'envoi n'a pas fonctionné. Appelez-nous : Marine 06 89 67 84 25 · Chloé 07 85 55 93 44"); });
+  });
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);}, tok=null, RT='lc_rt', lastRef=0, CFG={}, RYT={}, ROWS=[], K=1.3;
+  var api=function(){return window.__api.apply(null,arguments);};
+  function isoWeek(d){ var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); var n=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n); var y0=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return Math.ceil(((t-y0)/86400000+1)/7); }
+  function applies(r,d){ if(!r||r==='toutes') return true; var w=isoWeek(d); return r==='paires'?w%2===0:w%2===1; }
+  var pad=function(n){return ('0'+n).slice(-2);}, iso=function(x){return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());};
+  var tmin=function(h){var a=h.split('h');return (+a[0])*60+(+(a[1]||0));}, fmt=function(m){var h=Math.floor(m/60),mn=m%60;return h+'h'+(mn?pad(mn):'');}, hh=function(m){return pad(Math.floor(m/60))+':'+pad(m%60);};
+  var JL=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+  var jf=function(d){return new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});};
+  var store={get:function(){try{return localStorage.getItem(RT);}catch(e){return null;}},set:function(v){try{v?localStorage.setItem(RT,v):localStorage.removeItem(RT);}catch(e){}}};
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function btn(txt,cls,fn){ var b=el('button','adm-btn '+(cls||''),txt); b.type='button'; b.onclick=fn; return b; }
+
+  /* ---------- session qui reste ouverte ---------- */
+  function grant(body){ return fetch(window.__SB+'/auth/v1/token?grant_type='+body.t,{method:'POST',headers:{apikey:window.__KEY,'Content-Type':'application/json'},body:JSON.stringify(body.b)}).then(function(r){return r.json();}); }
+  function onSess(j){ tok=j.access_token; store.set(j.refresh_token); lastRef=Date.now(); clearTimeout(onSess.t); onSess.t=setTimeout(refresh,Math.max(60,(j.expires_in||3600)*0.75)*1000); }
+  function refresh(){ var rt=store.get(); if(!rt) return Promise.resolve(false);
+    return grant({t:'refresh_token',b:{refresh_token:rt}}).then(function(j){ if(!j.access_token){ store.set(null); tok=null; showLogin(); return false; } onSess(j); return true; }).catch(function(){ if(!tok) showLogin(); return false; }); }
+  function showMain(){ $('admLogin').style.display='none'; $('admMain').style.display='block'; $('admOut').style.display=''; loadAll(); }
+  function showLogin(){ $('admLogin').style.display=''; $('admMain').style.display='none'; $('admOut').style.display='none'; }
+  function open(){ if(location.hash!=='#agenda') return; $('adm').style.display='block'; if(tok) return; if(store.get()) refresh().then(function(ok){ if(ok) showMain(); }); }
+  open(); window.addEventListener('hashchange',open);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && tok){ (Date.now()-lastRef>30*60*1000?refresh():Promise.resolve(true)).then(function(){ if(tok) load(); }); } });
+  setInterval(function(){ if(tok && !document.hidden && $('adm').style.display==='block') load(); },60000);
+  $('admClose').onclick=function(){ $('adm').style.display='none'; history.replaceState(null,'',location.pathname); };
+  $('admOut').onclick=function(){ store.set(null); tok=null; showLogin(); };
+  $('admGo').onclick=function(){ $('admErr').textContent='';
+    grant({t:'password',b:{email:$('admMail').value.trim(),password:$('admPass').value}}).then(function(j){ if(!j.access_token){ $('admErr').textContent='Email ou mot de passe incorrect.'; return; } onSess(j); showMain(); }).catch(function(){ $('admErr').textContent='Connexion impossible.'; }); };
+
+  /* ---------- état ---------- */
+  var sel=new Date(); sel.setHours(12,0,0,0); var view=(window.innerWidth<700?'day':'week'), mview=new Date(sel);
+  function mon(d){ d=new Date(d); d.setHours(12,0,0,0); var g=d.getDay()||7; d.setDate(d.getDate()-g+1); return d; }
+  function pros(){ var o=[]; if($('cbM').checked) o.push('Marine'); if($('cbC').checked) o.push('Chloé'); return o; }
+  function loadCfg(){ return api('horaires?select=*',{token:tok}).then(function(r){return r.json();}).then(function(rows){ CFG={Marine:{},'Chloé':{}}; RYT={Marine:{},'Chloé':{}}; (Array.isArray(rows)?rows:[]).forEach(function(x){ CFG[x.pro][x.dow]=x.heures||[]; RYT[x.pro][x.dow]=x.rythme||'toutes'; }); }).catch(function(){}); }
+  function loadAll(){ loadCfg().then(load); }
+  function load(){
+    if(!tok) return; var m=mon(sel), end=new Date(m); end.setDate(end.getDate()+6);
+    api('rdv?select=*&statut=neq.annulé&jour=gte.'+iso(m)+'&jour=lte.'+iso(end),{token:tok}).then(function(r){ if(r.status===401) return refresh().then(function(ok){ if(ok) load(); }); return r.json().then(function(rows){ ROWS=Array.isArray(rows)?rows:[]; draw(); }); });
+  }
+  function cat(r){ if(r.nom==='Bloqué') return 0; var n=r.prestation.toLowerCase();
+    if(n.indexOf('rehaussement')>=0||n.indexOf('teinture')>=0) return 4; if(n.indexOf('remplissage')>=0) return 1;
+    if(n.indexOf('semi')>=0||n.indexOf('callosit')>=0||n.indexOf('manucure')>=0) return 2; if(n.indexOf('pose')>=0||n.indexOf('extension')>=0||n.indexOf('retouche')>=0||n.indexOf('dépose')>=0||n.indexOf('french')>=0) return 3;
+    if(n.indexOf('sourcils')>=0||n.indexOf('lèvres')>=0||n.indexOf('aisselles')>=0||n.indexOf('maillot')>=0||n.indexOf('jambes')>=0||n.indexOf('dos')>=0) return 5; return 1; }
+
+  /* ---------- mini calendrier ---------- */
+  function mini(){
+    var box=$('pcMini'); box.innerHTML=''; var h=el('div','pcm-h'); var pv=el('button',null,'‹'), nx=el('button',null,'›'); pv.type=nx.type='button';
+    h.appendChild(el('span',null,mview.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}))); var nv=el('span'); nv.appendChild(pv); nv.appendChild(nx); h.appendChild(nv); box.appendChild(h);
+    pv.onclick=function(){ mview.setMonth(mview.getMonth()-1); mini(); }; nx.onclick=function(){ mview.setMonth(mview.getMonth()+1); mini(); };
+    var g=el('div','pcm'); ['L','M','M','J','V','S','D'].forEach(function(x){ g.appendChild(el('span','dn',x)); });
+    var f=new Date(mview.getFullYear(),mview.getMonth(),1,12); f.setDate(f.getDate()-((f.getDay()||7)-1)); var wkS=iso(mon(sel)), we=new Date(mon(sel)); we.setDate(we.getDate()+6); var weS=iso(we);
+    for(var i=0;i<42;i++){ var d=new Date(f); d.setDate(f.getDate()+i); var c=el('span',null,d.getDate()), k=iso(d);
+      if(d.getMonth()!==mview.getMonth()) c.className+=' out'; if(k>=wkS&&k<=weS) c.className+=' wk'; if(k===iso(sel)) c.className+=' sel'; if(k===iso(new Date())) c.className+=' td';
+      (function(d){ c.onclick=function(){ sel=new Date(d); mview=new Date(d); load(); }; })(d); g.appendChild(c); }
+    box.appendChild(g);
+  }
+
+  /* ---------- calendrier à la Planity ---------- */
+  function draw(){
+    mini(); var P=pros(), m=mon(sel);
+    var rows=ROWS.filter(function(r){return P.indexOf(r.pro)>=0;});
+    var days=[]; if(view==='day') days=[new Date(sel)]; else { for(var i=0;i<7;i++){ var d=new Date(m); d.setDate(m.getDate()+i); days.push(d); }
+      var hasSun=P.some(function(x){return ((CFG[x]||{})[7]||[]).length;})||rows.some(function(r){return new Date(r.jour+'T12:00:00').getDay()===0;}); if(!hasSun) days.pop(); }
+    var wn=isoWeek(view==='day'?sel:m); $('wLabel').textContent=(view==='day'?jf(iso(sel)):('Semaine du '+m.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})))+' · semaine '+wn+' ('+(wn%2?'impaire':'paire')+')';
+    $('admView').textContent=view==='day'?'Vue semaine':'Vue jour';
+    var t0=480,t1=1200; rows.forEach(function(r){ var s=tmin(r.heure), e=s+(r.duree||90); t0=Math.min(t0,Math.floor(s/60)*60); t1=Math.max(t1,Math.ceil(e/60)*60); });
+    var H=(t1-t0)*K, G=$('admList'); G.innerHTML=''; var cols='46px repeat('+days.length+',minmax(0,1fr))';
+    var pc=el('div','pc'), hd=el('div','pc-head'); hd.style.gridTemplateColumns=cols; hd.appendChild(el('div'));
+    days.forEach(function(d){ var x=el('div','pc-dh'+(iso(d)===iso(new Date())?' today':''),d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})); hd.appendChild(x); }); pc.appendChild(hd);
+    var body=el('div','pc-body'); body.style.gridTemplateColumns=cols;
+    var ax=el('div','pc-ax'); ax.style.height=H+'px'; for(var h2=t0;h2<=t1;h2+=60){ var sp=el('span',null,hh(h2)); sp.style.top=((h2-t0)*K)+'px'; ax.appendChild(sp); } body.appendChild(ax);
+    days.forEach(function(d){
+      var day=iso(d), dn=d.getDay()||7, col=el('div','pc-col'); col.style.height=H+'px';
+      col.style.backgroundImage='linear-gradient(to bottom,#ebe3d8 1px,transparent 1px)'; col.style.backgroundSize='100% '+(60*K)+'px';
+      // zones fermées
+      var iv=[]; P.forEach(function(x){ if(!applies((RYT[x]||{})[dn],d)) return; (((CFG[x]||{})[dn])||[]).forEach(function(h){ var s=tmin(h); iv.push([s,s+90]); }); }); iv.sort(function(a,b){return a[0]-b[0];});
+      var mg=[]; iv.forEach(function(v){ if(mg.length&&v[0]<=mg[mg.length-1][1]) mg[mg.length-1][1]=Math.max(mg[mg.length-1][1],v[1]); else mg.push(v.slice()); });
+      var cur=t0; mg.concat([[t1,t1]]).forEach(function(v){ var a=Math.max(cur,t0), b=Math.min(v[0],t1); if(b>a){ var hx=el('div','pc-hatch'); hx.style.top=((a-t0)*K)+'px'; hx.style.height=((b-a)*K)+'px'; col.appendChild(hx); } cur=Math.max(cur,v[1]); });
+      // rendez-vous
+      var ev=rows.filter(function(r){return r.jour===day;}).map(function(r){ var s=tmin(r.heure); return {r:r,s:s,e:s+(r.duree||90)}; }).sort(function(a,b){return a.s-b.s||a.e-b.e;});
+      var cl=[],c=null; ev.forEach(function(e){ if(!c||e.s>=c.end){ c={end:e.e,items:[]}; cl.push(c); } c.items.push(e); c.end=Math.max(c.end,e.e); });
+      cl.forEach(function(c){ var lanes=[]; c.items.forEach(function(e){ var l=0; while(lanes[l]&&lanes[l]>e.s) l++; lanes[l]=e.e; e.l=l; }); c.items.forEach(function(e){ e.n=lanes.length; }); });
+      ev.forEach(function(e){ var r=e.r, bl=r.nom==='Bloqué', b=el('button','pc-ev k'+cat(r)+''); b.type='button';
+        b.style.top=((e.s-t0)*K)+'px'; b.style.height=Math.max(18,(e.e-e.s)*K-1)+'px'; b.style.left='calc('+(e.l*100/e.n)+'% + 1px)'; b.style.width='calc('+(100/e.n)+'% - 3px)';
+        b.title=jf(r.jour)+' à '+r.heure+' avec '+r.pro; var t=el('b',null,hh(e.s)+' - '+hh(e.e)+' '); b.appendChild(t);
+        b.appendChild(document.createTextNode(bl?('🔒 Bloqué'+(r.message?' : '+r.message:'')+' · '+r.pro):(r.nom+' '+r.prestation.replace(/ \(.*\)$/,'')+(P.length>1?' · '+r.pro:''))));
+        b.onclick=function(x){ x.stopPropagation(); detail(r); }; col.appendChild(b); });
+      if(day===iso(new Date())){ var n=new Date(), nm=n.getHours()*60+n.getMinutes(); if(nm>=t0&&nm<=t1){ var nl=el('div','pc-now'); nl.style.top=((nm-t0)*K)+'px'; col.appendChild(nl); } }
+      dragSel(col,day,t0,t1);
+      body.appendChild(col); });
+    pc.appendChild(body); G.appendChild(pc);
+    if(!G.dataset.scrolled){ G.dataset.scrolled=1; }
+  }
+
+  /* ---------- fenêtres ---------- */
+  function close(){ $('admModal').style.display='none'; }
+  $('admModal').onclick=function(e){ if(e.target===this) close(); };
+  function modal(node){ var m=$('admModalIn'); m.innerHTML=''; m.appendChild(node); $('admModal').style.display='flex'; }
+  function upd(id,b){ api('rdv?id=eq.'+id,{method:'PATCH',token:tok,body:b}).then(function(r){ if(r.status===409){ alert("Impossible : ce rendez-vous chevaucherait un autre rendez-vous."); return; } close(); load(); }); }
+  function conflict(pro,jour,heure,duree,exId){
+    return api('rdv?select=id,heure,duree,nom,prestation&statut=neq.annulé&pro=eq.'+encodeURIComponent(pro)+'&jour=eq.'+jour,{token:tok}).then(function(r){return r.json();}).then(function(rows){
+      var a0=tmin(heure), a1=a0+duree; var hit=(Array.isArray(rows)?rows:[]).filter(function(x){ if(exId&&x.id===exId) return false; var b0=tmin(x.heure), b1=b0+(x.duree||90); return a0<b1&&b0<a1; })[0];
+      return hit?(pro+' a déjà '+(hit.nom==='Bloqué'?'un créneau bloqué':'un rendez-vous ('+hit.nom+')')+' de '+hit.heure+' à '+fmt(tmin(hit.heure)+(hit.duree||90))+'.'):null; }); }
+  var DUR=[]; for(var d0=15;d0<=240;d0+=15) DUR.push(d0);
+  var dl=function(m){ return m<60?m+' min':(Math.floor(m/60)+'h'+(m%60?pad(m%60):'')); };
+  var ALLH=[]; for(var m0=480;m0<=1170;m0+=15) ALLH.push(fmt(m0));
+  function stl(i){ i.style.cssText='padding:.7rem .9rem;border:1px solid #e0d4c6;border-radius:10px;font:inherit;width:100%'; return i; }
+
+  function detail(r){
+    var bl=r.nom==='Bloqué', box=el('div'); var h=el('h3',null,jf(r.jour)+' · '+r.heure); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.4rem'; box.appendChild(h);
+    box.appendChild(el('p',null,bl?('🔒 Créneau bloqué ('+r.pro+')'+(r.message?' — '+r.message:'')):(r.nom+' — '+r.prestation+' · avec '+r.pro)));
+    if(!bl){ var d=el('p',null,(r.email?r.email:'')+(r.message?' · “'+r.message+'”':'')); d.style.cssText='color:#7a6a5a;font-size:.85rem;margin:.3rem 0'; box.appendChild(d); }
+    var dr=el('div'); dr.style.cssText='display:flex;align-items:center;gap:.5rem;margin:.6rem 0'; dr.appendChild(el('span',null,'Durée :')); var sd=stl(el('select')); sd.style.width='auto';
+    var opts=DUR.slice(); if(opts.indexOf(r.duree||90)<0) opts.push(r.duree||90); opts.sort(function(a,b){return a-b;}); opts.forEach(function(x){ var o=el('option',null,dl(x)); o.value=x; sd.appendChild(o); }); sd.value=r.duree||90; sd.onchange=function(){ upd(r.id,{duree:+sd.value}); }; dr.appendChild(sd); box.appendChild(dr);
+    var a=el('div','adm-actions');
+    if(!bl){ var tel=el('a','adm-btn alt','📞 '+r.telephone); tel.href='tel:'+r.telephone; tel.style.textDecoration='none'; a.appendChild(tel);
+      var sms=el('a','adm-btn alt','💬 SMS'); sms.style.textDecoration='none'; sms.href='sms:'+r.telephone+'?&body='+encodeURIComponent('Bonjour '+r.nom+', votre rendez-vous du '+jf(r.jour)+' à '+r.heure+' à l\'institut Les Copines est confirmé. À bientôt !'); a.appendChild(sms);
+      if(r.email){ var ml=el('a','adm-btn alt','✉️ Email'); ml.style.textDecoration='none'; ml.href='mailto:'+r.email+'?subject='+encodeURIComponent('Votre rendez-vous - Institut Les Copines')+'&body='+encodeURIComponent('Bonjour '+r.nom+',\n\nVotre rendez-vous du '+jf(r.jour)+' à '+r.heure+' ('+r.prestation+') est confirmé.\n\nInstitut Les Copines\n9 avenue du Fer à Cheval, 74380 Bonne'); a.appendChild(ml); }
+      }
+    a.appendChild(btn('✏️ Modifier','',function(){ editDlg(r); }));
+    a.appendChild(btn(bl?'Débloquer':'Annuler le RDV','red',function(){ if(confirm(bl?'Débloquer ce créneau ?':'Annuler ce rendez-vous ?')) upd(r.id,{statut:'annulé'}); }));
+    a.appendChild(btn('Fermer','alt',close)); box.appendChild(a); modal(box);
+  }
+
+  function editDlg(r){
+    var bl=r.nom==='Bloqué'; var box=el('div'); var h=el('h3',null,bl?'Modifier le créneau bloqué':'Modifier le rendez-vous'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.6rem'; box.appendChild(h);
+    var f=el('div'); f.style.cssText='display:flex;flex-direction:column;gap:.5rem';
+    function field(tag,ph,type,v){ var i=stl(el(tag)); if(type) i.type=type; if(ph) i.placeholder=ph; if(v!=null) i.value=v; f.appendChild(i); return i; }
+    var sPro=field('select'); ['Marine','Chloé'].forEach(function(x){ sPro.appendChild(el('option',null,x)); }); sPro.value=r.pro;
+    var dDate=field('input',null,'date',r.jour);
+    var sH=field('select'); var hs=ALLH.slice(); if(hs.indexOf(r.heure)<0) hs.push(r.heure); hs.sort(function(a,b){return tmin(a)-tmin(b);}); hs.forEach(function(x){ sH.appendChild(el('option',null,x)); }); sH.value=r.heure;
+    var sD=field('select'); var dopts=DUR.slice(); if(dopts.indexOf(r.duree||90)<0) dopts.push(r.duree||90); dopts.sort(function(a,b){return a-b;}).forEach(function(x){ var o=el('option',null,'Durée : '+dl(x)); o.value=x; sD.appendChild(o); }); sD.value=r.duree||90;
+    var nom,tel,mail,msg2,pres;
+    if(bl){ msg2=field('input','Note (facultatif)','text',r.message||''); }
+    if(!bl){ pres=field('input','Prestation','text',r.prestation); nom=field('input','Nom','text',r.nom); tel=field('input','Téléphone','tel',r.telephone); mail=field('input','Email','email',r.email||''); msg2=field('input','Note','text',r.message||''); }
+    var err=el('p'); err.style.color='#b5483f'; box.appendChild(f); box.appendChild(err);
+    var a=el('div','adm-actions');
+    a.appendChild(btn('Enregistrer','',function(){
+      if(!bl&&(!nom.value.trim()||!tel.value.trim()||!pres.value.trim())){ err.textContent='Prestation, nom et téléphone sont obligatoires.'; return; }
+      conflict(sPro.value,dDate.value,sH.value,+sD.value,r.id).then(function(msg){ if(msg){ err.textContent=msg+' Choisis un autre horaire.'; return; }
+        var body={pro:sPro.value,jour:dDate.value,heure:sH.value,duree:+sD.value}; if(bl) body.message=msg2.value.trim()||null;
+        if(!bl){ body.prestation=pres.value.trim(); body.nom=nom.value.trim(); body.telephone=tel.value.trim(); body.email=mail.value.trim()||null; body.message=msg2.value.trim()||null; }
+        return api('rdv?id=eq.'+r.id,{method:'PATCH',token:tok,body:body}).then(function(x){ if(x.status===409){ err.textContent='Ce créneau chevauche un autre rendez-vous.'; return; } if(!x.ok){ err.textContent="L'enregistrement a échoué."; return; } close(); sel=new Date(dDate.value+'T12:00:00'); mview=new Date(sel); load(); }); });
+    }));
+    a.appendChild(btn('Annuler','alt',close)); box.appendChild(a); modal(box);
+  }
+
+  /* sélection par glisser (cliquer puis descendre) */
+  function dragSel(col,day,t0,t1){
+    var st=null, box=null, timer=null, active=false, startY=0, moved=false, pid=null, touchMode=false;
+    var snap=function(y){ return t0+Math.max(0,Math.min((t1-t0)-1,Math.floor(y/K/15)*15)); };
+    var yOf=function(e){ return e.clientY-col.getBoundingClientRect().top; };
+    function begin(e){ active=true; st=snap(startY); box=el('div'); box.style.cssText='position:absolute;left:2px;right:2px;background:rgba(61,155,87,.28);border:2px solid #3d9b57;border-radius:6px;z-index:4;pointer-events:none;font-size:.72rem;font-weight:700;color:#1f6a37;padding:2px 5px'; col.appendChild(box); upd(e); }
+    function upd(e){ var cur=snap(yOf(e)), a=Math.min(st,cur), b=Math.max(st,cur)+15; if(cur<st) { a=cur; b=st+15; } box.style.top=((a-t0)*K)+'px'; box.style.height=((b-a)*K)+'px'; box.textContent=hh(a)+' – '+hh(b); box._a=a; box._b=b; }
+    function end(){ clearTimeout(timer); if(box){ box.remove(); } active=false; }
+    col.addEventListener('pointerdown',function(e){
+      if(e.target!==col&&!e.target.classList.contains('pc-hatch')) return; if(e.pointerType==='mouse'&&e.button!==0) return;
+      startY=yOf(e); moved=false; pid=e.pointerId; touchMode=e.pointerType!=='mouse'; st=null;
+      if(touchMode){ timer=setTimeout(function(){ begin(e); if(navigator.vibrate) navigator.vibrate(15); },350); } else { try{ col.setPointerCapture(pid); }catch(x){} }
+    });
+    col.addEventListener('pointermove',function(e){
+      if(pid===null||e.pointerId!==pid) return; var dy=Math.abs(yOf(e)-startY);
+      if(!active){ if(dy>6){ moved=true; if(touchMode){ clearTimeout(timer); pid=null; } else begin({clientY:startY+col.getBoundingClientRect().top}); } if(!active) return; }
+      moved=true; upd(e);
+    });
+    col.addEventListener('touchmove',function(e){ if(active) e.preventDefault(); },{passive:false});
+    function up(e){ if(pid===null||e.pointerId!==pid) return; var was=active, a=box&&box._a, b=box&&box._b; clearTimeout(timer); pid=null; var yy=yOf(e);
+      if(was){ end(); if(b>a) blockDlg(day,fmt(a),b-a); }
+      else if(!moved&&Math.abs(yy-startY)<6){ end(); choose(day,fmt(snap(startY))); } else end(); }
+    col.addEventListener('pointerup',up); col.addEventListener('pointercancel',function(){ pid=null; end(); });
+  }
+
+  function choose(day,hr){
+    var box=el('div'); var h=el('h3',null,jf(day)+' · '+hr); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.6rem'; box.appendChild(h);
+    var a=el('div','adm-actions'); a.style.flexDirection='column';
+    ['Marine','Chloé'].forEach(function(pr){ a.appendChild(btn('➕ Rendez-vous avec '+pr,'',function(){ addDlg(day,hr,pr); })); });
+    a.appendChild(btn('🔒 Bloquer un créneau / une journée','alt',function(){ blockDlg(day,hr); })); a.appendChild(btn('Fermer','alt',close)); box.appendChild(a); modal(box);
+  }
+  function blockDlg(day,hr,dur){
+    var box=el('div'); var h=el('h3',null,'Bloquer'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.6rem'; box.appendChild(h);
+    var f=el('div'); f.style.cssText='display:flex;flex-direction:column;gap:.5rem';
+    var sp=stl(el('select')); ['Marine','Chloé','Marine et Chloé'].forEach(function(x){ sp.appendChild(el('option',null,x)); }); f.appendChild(sp);
+    var dd=stl(el('input')); dd.type='date'; dd.value=day; f.appendChild(dd);
+    var sh=stl(el('select')); ALLH.forEach(function(x){ sh.appendChild(el('option',null,x)); }); sh.value=hr; f.appendChild(sh);
+    var sd=stl(el('select')); var dopts=DUR.concat([720]); if(dur&&dopts.indexOf(dur)<0) dopts.push(dur); dopts.sort(function(a,b){return a-b;}).forEach(function(x){ var o=el('option',null,x===720?'Journée entière':dl(x)); o.value=x; sd.appendChild(o); }); sd.value=dur||90; f.appendChild(sd);
+    sd.onchange=function(){ if(+sd.value===720) sh.value='8h'; }; var bn=stl(el('input')); bn.type='text'; bn.placeholder='Note (facultatif) : formation, congés, pause…'; f.appendChild(bn); box.appendChild(f);
+    var a=el('div','adm-actions'); a.appendChild(btn('Bloquer','',function(){
+      var list=sp.value==='Marine et Chloé'?['Marine','Chloé']:[sp.value];
+      Promise.all(list.map(function(pr){ return conflict(pr,dd.value,sh.value,+sd.value); })).then(function(msgs){ var m=msgs.filter(Boolean)[0]; if(m){ alert(m+' Supprime ou déplace-le d\'abord.'); return; }
+      return Promise.all(list.map(function(pr){ return api('rdv',{method:'POST',token:tok,prefer:'return=minimal',body:{pro:pr,jour:dd.value,heure:sh.value,duree:+sd.value,prestation:'Créneau bloqué',nom:'Bloqué',telephone:'-',message:bn.value.trim()||null,statut:'confirmé'}}); })).then(function(rs){ close(); if(rs.some(function(r){return r.status===409;})) alert('Un créneau est déjà pris à cette heure.'); sel=new Date(dd.value+'T12:00:00'); load(); }); });
+    })); a.appendChild(btn('Annuler','alt',close)); box.appendChild(a); modal(box);
+  }
+
+  function addDlg(day,hr,pr){
+    var box=el('div'); var h=el('h3',null,'Nouveau rendez-vous'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.6rem'; box.appendChild(h);
+    var f=el('div'); f.style.cssText='display:flex;flex-direction:column;gap:.5rem';
+    function field(tag,ph,type){ var i=stl(el(tag)); if(type) i.type=type; if(ph) i.placeholder=ph; f.appendChild(i); return i; }
+    var sPro=field('select'); ['Marine','Chloé'].forEach(function(x){ sPro.appendChild(el('option',null,x)); }); sPro.value=pr||pros()[0]||'Marine';
+    var dDate=field('input',null,'date'); dDate.value=day||iso(new Date());
+    var sH=field('select'); ALLH.forEach(function(x){ sH.appendChild(el('option',null,x)); }); if(hr) sH.value=hr;
+    var sP=field('select'); var o0=el('option',null,'Choisir un soin…'); o0.value=''; sP.appendChild(o0);
+    document.querySelectorAll('.menu-category').forEach(function(c){ var g=document.createElement('optgroup'); g.label=c.querySelector('.menu-cat-title').textContent;
+      c.querySelectorAll('.menu-item:not(.menu-item-forfait)').forEach(function(it){ var n=it.querySelector('.menu-name').textContent, pp=it.querySelector('.menu-price').textContent; var o=el('option',null,n+' · '+pp); o.value=n+' ('+pp+')'; o.dataset.n=n; g.appendChild(o); }); sP.appendChild(g); });
+    var sD=field('select'); DUR.forEach(function(x){ var o=el('option',null,'Durée : '+dl(x)); o.value=x; sD.appendChild(o); }); sD.value=90;
+    sP.onchange=function(){ var o=sP.options[sP.selectedIndex]; if(!o) return; if(o.dataset.d){ var dv=+o.dataset.d; if(!Array.prototype.some.call(sD.options,function(x){return +x.value===dv;})){ var oo=el('option',null,'Durée : '+dl(dv)); oo.value=dv; sD.appendChild(oo); } sD.value=dv; } else if(o.dataset.n&&window.__dureeFor) sD.value=window.__dureeFor(o.dataset.n); };
+    /* liste complète depuis la base, y compris les prestations masquées sur le site */
+    api('prestations?select=*&order=ordre.asc',{token:tok}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(rows){
+      rows=rows.filter(function(x){ return +x.duree>0; }); if(!rows.length) return;
+      sP.innerHTML=''; var o1=el('option',null,'Choisir un soin…'); o1.value=''; sP.appendChild(o1); var g=null, last=null;
+      rows.forEach(function(x){ if(x.categorie!==last){ g=document.createElement('optgroup'); g.label=x.categorie; sP.appendChild(g); last=x.categorie; }
+        var o=el('option',null,x.nom+' · '+x.prix+(x.actif===false?'  (masquée sur le site)':'')); o.value=x.nom+' ('+x.prix+')'; o.dataset.n=x.nom; o.dataset.d=x.duree; g.appendChild(o); });
+    }).catch(function(){});
+    var nom=field('input','Nom de la cliente (tape pour retrouver une cliente)','text'), tel=field('input','Téléphone','tel'), mail=field('input','Email (facultatif)','email'), msg2=field('input','Note (facultatif)','text');
+    var dlc=document.createElement('datalist'); dlc.id='dlCli'; box.appendChild(dlc); nom.setAttribute('list','dlCli');
+    loadCli().then(function(rows){ rows.forEach(function(c){ var o=document.createElement('option'); o.value=c.nom; o.label=c.telephone||''; dlc.appendChild(o); }); nom.addEventListener('change',function(){ var c=rows.filter(function(x){return x.nom===nom.value;})[0]; if(c){ tel.value=c.telephone||''; mail.value=c.email||''; } }); }).catch(function(){});
+    var err=el('p',null,''); err.style.color='#b5483f'; box.appendChild(f); box.appendChild(err);
+    var a=el('div','adm-actions');
+    a.appendChild(btn('Ajouter','',function(){
+      if(!sP.value||!nom.value.trim()||!tel.value.trim()||!dDate.value){ err.textContent='Soin, date, nom et téléphone sont obligatoires.'; return; }
+      conflict(sPro.value,dDate.value,sH.value,+sD.value).then(function(msg){ if(msg){ err.textContent=msg+' Choisis un autre horaire.'; return; }
+      return api('rdv',{method:'POST',token:tok,prefer:'return=minimal',body:{pro:sPro.value,jour:dDate.value,heure:sH.value,duree:+sD.value,prestation:sP.value,nom:nom.value.trim(),telephone:tel.value.trim(),email:mail.value.trim()||null,message:msg2.value.trim()||null,statut:'confirmé'}})
+      .then(function(r){ if(r.status===409){ err.textContent='Ce créneau chevauche un autre rendez-vous de '+sPro.value+'.'; return; } if(!r.ok){ err.textContent="L'ajout a échoué."; return; } close(); sel=new Date(dDate.value+'T12:00:00'); mview=new Date(sel); load(); }); });
+    }));
+    a.appendChild(btn('Annuler','alt',close)); box.appendChild(a); modal(box);
+  }
+  $('admAdd').onclick=function(){ addDlg(null,null,null); };
+
+
+
+  /* ---------- clients ---------- */
+  var CLI=[];
+  function loadCli(){ return api('clients?select=*&order=nom.asc&limit=5000',{token:tok}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(x){ CLI=x; return x; }); }
+  function cliDlg(q){
+    loadCli().then(function(){
+      var box=el('div'); var h=el('h3',null,'Fichier clients'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.5rem'; box.appendChild(h);
+      var top=el('div','adm-row'); var se=stl(el('input')); se.type='search'; se.placeholder='Rechercher un nom, un téléphone…'; se.style.flex='1'; se.value=q||''; top.appendChild(se);
+      top.appendChild(btn('＋ Nouvelle','',function(){ cliForm(null); })); top.appendChild(btn('📥 Importer','alt',cliImport)); box.appendChild(top);
+      var cnt=el('p'); cnt.style.cssText='font-size:.8rem;color:#7a6a5a;margin:.3rem 0'; box.appendChild(cnt); var list=el('div'); box.appendChild(list);
+      function render(){ var v=se.value.trim().toLowerCase(), vd=v.replace(/\D/g,''); list.innerHTML='';
+        var rows=CLI.filter(function(c){ return !v||c.nom.toLowerCase().indexOf(v)>=0||(vd&&(c.tel_norm||'').indexOf(vd)>=0)||(c.email||'').toLowerCase().indexOf(v)>=0; }); cnt.textContent=rows.length+' cliente'+(rows.length>1?'s':'')+(rows.length>80?' (80 premières affichées)':'');
+        rows.slice(0,80).forEach(function(c){ var r=el('button'); r.type='button'; r.style.cssText='display:flex;justify-content:space-between;width:100%;text-align:left;border:none;background:none;border-bottom:1px solid #f1e9df;padding:.6rem .2rem;font:inherit;cursor:pointer'; r.appendChild(el('b',null,c.nom)); r.appendChild(el('span',null,c.telephone||'')); r.onclick=function(){ cliForm(c); }; list.appendChild(r); }); }
+      se.oninput=render; render(); var b2=btn('Fermer','alt',close); b2.style.marginTop='1rem'; box.appendChild(b2); modal(box); $('admModalIn').style.maxWidth='560px';
+    }).catch(function(){ alert("Impossible de charger les clients. Le SQL « clients » a-t-il été lancé dans Supabase ?"); });
+  }
+  function cliForm(c){
+    var box=el('div'); var h=el('h3',null,c?c.nom:'Nouvelle cliente'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.6rem'; box.appendChild(h);
+    var f=el('div'); f.style.cssText='display:flex;flex-direction:column;gap:.5rem'; function field(ph,type,v){ var i=stl(el(type==='area'?'textarea':'input')); if(type!=='area') i.type=type; i.placeholder=ph; i.value=v||''; if(type==='area') i.rows=3; f.appendChild(i); return i; }
+    var nom=field('Nom et prénom','text',c&&c.nom), tel=field('Téléphone','tel',c&&c.telephone), mail=field('Email','email',c&&c.email), notes=field('Notes (allergies, préférences, couleur habituelle…)','area',c&&c.notes);
+    box.appendChild(f); var err=el('p'); err.style.color='#b5483f'; box.appendChild(err);
+    var hist=el('div'); box.appendChild(hist);
+    if(c){ api('rdv?select=jour,heure,prestation,pro,statut&client_id=eq.'+c.id+'&order=jour.desc&limit=30',{token:tok}).then(function(r){return r.json();}).then(function(rows){ if(!Array.isArray(rows)||!rows.length) return; var t=el('div',null,'Rendez-vous'); t.style.cssText='font-weight:700;margin:.9rem 0 .3rem'; hist.appendChild(t);
+      rows.forEach(function(x){ var l=el('div',null,jf(x.jour)+' · '+x.heure+' — '+x.prestation.replace(/ \(.*\)$/,'')+' ('+x.pro+')'+(x.statut==='annulé'?' · annulé':'')); l.style.cssText='font-size:.82rem;padding:.2rem 0;color:#4a3d35'; hist.appendChild(l); }); }).catch(function(){}); }
+    var a=el('div','adm-actions');
+    a.appendChild(btn('Enregistrer','',function(){ if(!nom.value.trim()){ err.textContent='Le nom est obligatoire.'; return; }
+      var body={nom:nom.value.trim(),telephone:tel.value.trim()||null,email:mail.value.trim()||null,notes:notes.value.trim()||null};
+      (c?api('clients?id=eq.'+c.id,{method:'PATCH',token:tok,body:body}):api('clients',{method:'POST',token:tok,prefer:'return=minimal',body:body})).then(function(r){ if(r.status===409){ err.textContent='Ce numéro existe déjà dans le fichier.'; return; } if(!r.ok){ err.textContent="L'enregistrement a échoué."; return; } cliDlg(); }); }));
+    if(c){ if(c.telephone){ var tl=el('a','adm-btn alt','📞 Appeler'); tl.href='tel:'+c.telephone; tl.style.textDecoration='none'; a.appendChild(tl); }
+      a.appendChild(btn('Supprimer','red',function(){ if(confirm('Supprimer cette cliente ? (ses rendez-vous restent dans l\'agenda)')) api('clients?id=eq.'+c.id,{method:'DELETE',token:tok}).then(function(){ cliDlg(); }); })); }
+    a.appendChild(btn('Retour','alt',function(){ cliDlg(); })); box.appendChild(a); modal(box);
+  }
+  function parseCSV(t){ t=t.replace(/^﻿/,''); var first=t.split(/\r?\n/)[0]||''; var d=(first.split(';').length>first.split(',').length)?';':(first.split('\t').length>first.split(',').length?'\t':','); var rows=[],row=[],cur='',q=false;
+    for(var i=0;i<t.length;i++){ var c=t[i]; if(q){ if(c==='"'&&t[i+1]==='"'){cur+='"';i++;} else if(c==='"') q=false; else cur+=c; } else if(c==='"') q=true; else if(c===d){ row.push(cur); cur=''; } else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n') i++; row.push(cur); cur=''; if(row.some(function(x){return x.trim();})) rows.push(row); row=[]; } else cur+=c; }
+    row.push(cur); if(row.some(function(x){return x.trim();})) rows.push(row); return rows; }
+  function cliImport(){
+    var box=el('div'); var h=el('h3',null,'Importer des clients'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.5rem'; box.appendChild(h);
+    var p=el('p',null,'Choisis un fichier CSV avec 3 colonnes, dans cet ordre : Nom, Téléphone, Email (une ligne par cliente, la première ligne peut être les titres). Les numéros déjà présents sont ignorés.'); p.style.cssText='font-size:.85rem;color:#7a6a5a;margin-bottom:.6rem'; box.appendChild(p);
+    var tpl=el('a',null,'⬇ Télécharger un modèle à remplir'); tpl.href=URL.createObjectURL(new Blob(['﻿Nom;Téléphone;Email\nMarie Dupont;06 12 34 56 78;marie@exemple.fr\n'],{type:'text/csv'})); tpl.download='modele-clients.csv'; tpl.style.cssText='display:inline-block;margin-bottom:.8rem;color:#C4687A;font-weight:600;font-size:.85rem'; box.appendChild(tpl); box.appendChild(document.createElement('br'));
+    var fi=el('input'); fi.type='file'; fi.accept='.csv,.txt,text/csv'; box.appendChild(fi); var out=el('p'); out.style.margin='.8rem 0'; box.appendChild(out);
+    fi.onchange=function(){ var rd=new FileReader(); rd.onload=function(){ var rows=parseCSV(rd.result); if(!rows.length){ out.textContent='Fichier vide ou illisible.'; return; }
+      var norm=function(x){ return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim(); }, H=rows[0].map(norm);
+      var idx=function(exact,part){ var i=H.indexOf(exact); if(i>=0) return i; for(i=0;i<H.length;i++) for(var k=0;k<part.length;k++) if(H[i].indexOf(part[k])>=0) return i; return -1; };
+      var iN=idx('nom',['name','nom']), iT=idx('telephone',['mobile','portable','tel','phone']), iE=idx('email',['mail']), start=1;
+      if(iN<0&&iT<0&&iE<0){ iN=0; iT=1; iE=2; start=0; }
+      else { if(iN<0) iN=0; if(iT<0) iT=1; if(iE<0) iE=2; if(iT===iN) iT=iN+1; }
+      var data=rows.slice(start).map(function(r){ var g=function(i){return i>=0?(r[i]||'').trim():'';}; return {nom:g(iN),telephone:g(iT)||null,email:g(iE)||null}; }).filter(function(x){return x.nom;});
+      if(!data.length){ out.textContent='Aucune cliente trouvée dans ce fichier.'; return; }
+      out.textContent=data.length+' clientes trouvées. Import en cours…';
+      (function next(i){ if(i>=data.length){ out.textContent='✅ Import terminé : '+data.length+' lignes traitées.'; var b=btn('Voir les clients','',function(){ cliDlg(); }); out.appendChild(document.createElement('br')); out.appendChild(b); return; }
+        api('clients?on_conflict=tel_norm',{method:'POST',token:tok,prefer:'resolution=ignore-duplicates,return=minimal',body:data.slice(i,i+200)}).then(function(r){ if(!r.ok){ out.textContent="L'import a échoué (ligne "+(i+1)+"). Vérifie le fichier."; return; } next(i+200); }); })(0);
+    }; rd.readAsText(fi.files[0],'utf-8'); };
+    box.appendChild(btn('Retour','alt',function(){ cliDlg(); })); modal(box);
+  }
+  $('admCli').onclick=function(){ cliDlg(); };
+
+  /* ---------- prestations ---------- */
+  function prestDlg(){
+    api('prestations?select=*&order=ordre.asc',{token:tok}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(rows){
+      var box=el('div'); var h=el('h3',null,'Prestations et durées'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.3rem'; box.appendChild(h);
+      var tip=el('p',null,'Ce que tu changes ici change aussi le site (liste des prix et réservation).'); tip.style.cssText='font-size:.8rem;color:#7a6a5a;margin-bottom:.6rem'; box.appendChild(tip);
+      box.appendChild(btn('＋ Nouvelle prestation','',function(){ editPrest(null,rows); })); var last=null;
+      rows.forEach(function(r,i){
+        if(r.categorie!==last){ last=r.categorie; var c=el('div',null,r.categorie); c.style.cssText='font-family:Playfair Display,serif;font-weight:700;margin:1rem 0 .3rem'; box.appendChild(c); }
+        var row=el('div'); row.style.cssText='display:flex;align-items:center;gap:.4rem;padding:.45rem 0;border-bottom:1px solid #f1e9df;font-size:.85rem'+(r.actif?'':';opacity:.5');
+        var nm=el('div',null,r.nom+(r.actif?'':' (masquée)')); nm.style.flex='1'; row.appendChild(nm);
+        row.appendChild(el('span',null,r.prix)); var d=el('span',null,r.duree?dl(r.duree):'info'); d.style.cssText='background:#f5ede4;border-radius:8px;padding:2px 7px;font-size:.75rem'; row.appendChild(d);
+        var up=btn('↑','alt',function(){ swap(rows,i,-1); }), dn=btn('↓','alt',function(){ swap(rows,i,1); }); up.style.padding=dn.style.padding='.25rem .55rem'; row.appendChild(up); row.appendChild(dn);
+        var ed=btn('✎','alt',function(){ editPrest(r,rows); }); ed.style.padding='.25rem .6rem'; row.appendChild(ed); box.appendChild(row); });
+      box.appendChild(btn('Fermer','alt',close)); box.lastChild.style.marginTop='1rem'; modal(box);
+    }).catch(function(){ alert("Impossible de charger les prestations. Le SQL « prestations » a-t-il été lancé dans Supabase ?"); });
+  }
+  function swap(rows,i,d){ var a=rows[i], b=rows[i+d]; if(!b||b.categorie!==a.categorie) return;
+    Promise.all([api('prestations?id=eq.'+a.id,{method:'PATCH',token:tok,body:{ordre:b.ordre}}),api('prestations?id=eq.'+b.id,{method:'PATCH',token:tok,body:{ordre:a.ordre}})]).then(function(){ window.__loadPrest(); prestDlg(); }); }
+  function editPrest(r,rows){
+    var box=el('div'); var h=el('h3',null,r?'Modifier la prestation':'Nouvelle prestation'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.6rem'; box.appendChild(h);
+    var f=el('div'); f.style.cssText='display:flex;flex-direction:column;gap:.5rem'; function field(tag,ph,type){ var i=stl(el(tag)); if(type) i.type=type; if(ph) i.placeholder=ph; f.appendChild(i); return i; }
+    var cats=[]; rows.forEach(function(x){ if(cats.indexOf(x.categorie)<0) cats.push(x.categorie); });
+    var sc=field('select'); cats.forEach(function(c){ sc.appendChild(el('option',null,c)); }); var on=el('option',null,'＋ Nouvelle catégorie…'); on.value='__new'; sc.appendChild(on); if(r) sc.value=r.categorie;
+    var nc=field('input','Nom de la nouvelle catégorie','text'); nc.style.display='none'; sc.onchange=function(){ nc.style.display=sc.value==='__new'?'':'none'; };
+    var nom=field('input','Nom de la prestation','text'), prix=field('input','Prix (ex : 42 € ou 20 / 25 €)','text');
+    var sd=field('select'); var o0=el('option',null,'Ligne d\'information (non réservable)'); o0.value=0; sd.appendChild(o0); DUR.forEach(function(x){ var o=el('option',null,'Durée : '+dl(x)); o.value=x; sd.appendChild(o); }); sd.value=60;
+    var lab=el('label'); lab.style.cssText='display:flex;gap:.5rem;align-items:center;font-size:.9rem'; var ck=el('input'); ck.type='checkbox'; ck.checked=true; lab.appendChild(ck); lab.appendChild(document.createTextNode('Affichée sur le site')); f.appendChild(lab);
+    if(r){ nom.value=r.nom; prix.value=r.prix; var dv=r.duree; if(!Array.prototype.some.call(sd.options,function(o){return +o.value===dv;})){ var o=el('option',null,'Durée : '+dl(dv)); o.value=dv; sd.appendChild(o); } sd.value=dv; ck.checked=r.actif!==false; }
+    var err=el('p',null,''); err.style.color='#b5483f'; box.appendChild(f); box.appendChild(err);
+    var a=el('div','adm-actions');
+    a.appendChild(btn('Enregistrer','',function(){
+      var cat=sc.value==='__new'?nc.value.trim():sc.value; if(!cat||!nom.value.trim()){ err.textContent='Catégorie et nom obligatoires.'; return; }
+      var body={categorie:cat,nom:nom.value.trim(),prix:prix.value.trim(),duree:+sd.value,actif:ck.checked};
+      var req; if(r) req=api('prestations?id=eq.'+r.id,{method:'PATCH',token:tok,body:body});
+      else { var last=0; rows.forEach(function(x){ if(x.categorie===cat) last=Math.max(last,x.ordre); }); if(!last) rows.forEach(function(x){ last=Math.max(last,x.ordre); }); body.ordre=last+5; req=api('prestations',{method:'POST',token:tok,prefer:'return=minimal',body:body}); }
+      req.then(function(x){ if(!x.ok){ err.textContent="L'enregistrement a échoué."; return; } window.__loadPrest(); prestDlg(); });
+    }));
+    if(r) a.appendChild(btn('Supprimer','red',function(){ if(confirm('Supprimer cette prestation ?')) api('prestations?id=eq.'+r.id,{method:'DELETE',token:tok}).then(function(){ window.__loadPrest(); prestDlg(); }); }));
+    a.appendChild(btn('Retour','alt',prestDlg)); box.appendChild(a); modal(box);
+  }
+  $('admPrest').onclick=prestDlg;
+
+  /* ---------- horaires ---------- */
+  var CH=[]; for(var c0=480;c0<=1050;c0+=30) CH.push(fmt(c0));
+  $('admCfg').onclick=function(){
+    var cur=pros()[0]||'Marine', box=el('div'); var h=el('h3',null,'Horaires de prise de rendez-vous'); h.style.cssText='font-family:Playfair Display,serif;margin-bottom:.3rem'; box.appendChild(h);
+    var tip=el('p',null,'Touche les heures de début proposées aux clientes pour chaque jour. Un jour sans heure = fermé. À côté du jour, tu peux l\'ouvrir seulement les semaines paires ou impaires (ex : un samedi sur deux). Les clientes peuvent réserver jusqu\'à 1 mois à l\'avance.'); tip.style.cssText='font-size:.8rem;color:#7a6a5a;margin-bottom:.6rem'; box.appendChild(tip);
+    var sl=el('select'); sl.style.cssText='padding:.6rem;border:1px solid #e0d4c6;border-radius:10px;margin-bottom:.6rem'; ['Marine','Chloé'].forEach(function(x){ sl.appendChild(el('option',null,x)); }); sl.value=cur; box.appendChild(sl);
+    var wrap=el('div'); box.appendChild(wrap); var both=el('label'); both.style.cssText='display:flex;gap:.5rem;margin:.8rem 0;font-size:.85rem;align-items:center'; var cb=el('input'); cb.type='checkbox'; both.appendChild(cb); both.appendChild(document.createTextNode("Appliquer aussi à l'autre esthéticienne")); box.appendChild(both);
+    var draft={}, draftR={};
+    function render(){ wrap.innerHTML=''; var pr=sl.value; draft[pr]=draft[pr]||JSON.parse(JSON.stringify(CFG[pr]||{})); draftR[pr]=draftR[pr]||JSON.parse(JSON.stringify(RYT[pr]||{}));
+      for(var d=1;d<=7;d++){ (function(d){ var row=el('div'); row.style.marginBottom='.6rem'; var l=el('b',null,JL[d]+' '); l.style.fontSize='.85rem'; row.appendChild(l);
+        var ry=el('select'); ry.style.cssText='margin-left:.5rem;padding:2px 6px;border:1px solid #e0d4c6;border-radius:8px;font-size:.75rem'; [['toutes','toutes les semaines'],['paires','semaines paires'],['impaires','semaines impaires']].forEach(function(o){ var op=el('option',null,o[1]); op.value=o[0]; ry.appendChild(op); }); ry.value=draftR[pr][d]||'toutes'; ry.onchange=function(){ draftR[pr][d]=ry.value; }; row.appendChild(ry);
+        var chips=el('div'); chips.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin-top:3px';
+        CH.forEach(function(x){ var on=(draft[pr][d]||[]).indexOf(x)>=0; var c=el('button',null,x); c.type='button';
+          function sty(){ c.style.cssText='border:1px solid '+(on?'#C4687A':'#e0d4c6')+';background:'+(on?'#C4687A':'white')+';color:'+(on?'white':'#2d2d2d')+';border-radius:8px;padding:3px 7px;font-size:.72rem;cursor:pointer'; } sty();
+          c.onclick=function(){ on=!on; var arr=draft[pr][d]||[]; if(on) arr.push(x); else arr=arr.filter(function(y){return y!==x;}); draft[pr][d]=arr; sty(); }; chips.appendChild(c); });
+        row.appendChild(chips); wrap.appendChild(row); })(d); } }
+    sl.onchange=render; render();
+    var err=el('p',null,''); err.style.color='#b5483f'; box.appendChild(err);
+    var a=el('div','adm-actions');
+    a.appendChild(btn('Enregistrer','',function(){
+      var pr=sl.value, other=pr==='Marine'?'Chloé':'Marine', out=[];
+      function push(p,src,rs){ for(var d=1;d<=7;d++){ var arr=(src[d]||[]).slice().sort(function(a,b){return tmin(a)-tmin(b);}); out.push({pro:p,dow:d,heures:arr,rythme:(rs&&rs[d])||'toutes'}); } }
+      push(pr,draft[pr],draftR[pr]); if(cb.checked) push(other,draft[pr],draftR[pr]); else if(draft[other]) push(other,draft[other],draftR[other]);
+      api('horaires?on_conflict=pro,dow',{method:'POST',token:tok,prefer:'resolution=merge-duplicates,return=minimal',body:out}).then(function(r){
+        if(!r.ok){ r.text().then(function(t){ err.textContent=(t.indexOf('rythme')>=0)?"Il manque une étape : lance le fichier supabase-rythme.sql dans Supabase (SQL Editor, bouton Run), puis réessaie.":"L'enregistrement a échoué : "+t.slice(0,160); }); return; } close(); loadAll(); });
+    }));
+    a.appendChild(btn('Annuler','alt',close)); box.appendChild(a); modal(box);
+  };
+
+  /* ---------- navigation ---------- */
+  var step=function(n){ sel=new Date(sel); sel.setDate(sel.getDate()+n*(view==='day'?1:7)); mview=new Date(sel); load(); };
+  $('wPrev').onclick=function(){ step(-1); }; $('wNext').onclick=function(){ step(1); };
+
+  $('admMenu').onclick=function(){ $('admSide').classList.toggle('open'); };
+  (function(){ var x0=0,y0=0,t0=0,L=$('admList'); L.addEventListener('touchstart',function(e){ var t=e.changedTouches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); },{passive:true});
+    L.addEventListener('touchend',function(e){ var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; if(Date.now()-t0<450&&Math.abs(dx)>80&&Math.abs(dy)<35) step(dx<0?1:-1); },{passive:true}); })();
+  $('admToday').onclick=function(){ sel=new Date(); sel.setHours(12,0,0,0); mview=new Date(sel); load(); };
+  $('admView').onclick=function(){ view=view==='day'?'week':'day'; draw(); };
+  $('admRef').onclick=loadAll; $('cbM').onchange=$('cbC').onchange=draw;
+})();
+</script>
+</body>
+</html>
